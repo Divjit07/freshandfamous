@@ -71,8 +71,11 @@ export async function POST(req: Request) {
     });
     return Response.json({ url: session.url });
   } catch (err) {
-    const message =
-      err instanceof Error ? err.message : "Could not start checkout.";
-    return Response.json({ error: message }, { status: 500 });
+    // Log the real reason for Vercel logs; keep Stripe internals off the page.
+    console.error("Stripe checkout failed:", err);
+    return Response.json(
+      { error: "We couldn't start checkout. Please try again in a moment." },
+      { status: 500 },
+    );
   }
 }
