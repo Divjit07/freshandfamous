@@ -41,9 +41,9 @@ export function The416Feature({
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 ${motionOk ? "ff-aurora" : ""}`}
       >
-        <div className="absolute -top-[20%] -left-[10%] h-[70%] w-[55%] rounded-full bg-[radial-gradient(circle,rgba(161,98,7,0.16),transparent_68%)] blur-3xl" />
+        <div className="absolute -top-[20%] -left-[10%] h-[70%] w-[55%] rounded-full bg-[radial-gradient(circle,rgba(212,164,58,0.112),transparent_68%)] blur-3xl" />
         <div className="absolute top-[10%] -right-[15%] h-[65%] w-[50%] rounded-full bg-[radial-gradient(circle,rgba(212,168,75,0.14),transparent_70%)] blur-3xl" />
-        <div className="absolute bottom-[-15%] left-[25%] h-[55%] w-[60%] rounded-full bg-[radial-gradient(circle,rgba(161,98,7,0.1),transparent_72%)] blur-3xl" />
+        <div className="absolute bottom-[-15%] left-[25%] h-[55%] w-[60%] rounded-full bg-[radial-gradient(circle,rgba(212,164,58,0.07),transparent_72%)] blur-3xl" />
       </div>
 
       {/* Foil dot field */}
@@ -52,7 +52,7 @@ export function The416Feature({
         className="pointer-events-none absolute inset-0 opacity-[0.35]"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(161,98,7,0.45) 0.7px, transparent 0.7px)",
+            "radial-gradient(rgba(212,164,58,0.315) 0.7px, transparent 0.7px)",
           backgroundSize: "22px 22px",
           maskImage:
             "radial-gradient(ellipse 75% 65% at 50% 40%, black 20%, transparent 75%)",
@@ -70,7 +70,7 @@ export function The416Feature({
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -top-2 left-1/2 z-0 -translate-x-1/2 font-display text-[36vw] leading-none font-semibold tracking-[-0.04em] text-transparent select-none md:-top-8 md:text-[22vw] lg:-top-12 lg:text-[20vw]"
-        style={{ WebkitTextStroke: "1.5px rgba(161,98,7,0.22)" }}
+        style={{ WebkitTextStroke: "1.5px rgba(212,164,58,0.154)" }}
       >
         416
       </span>
@@ -158,7 +158,7 @@ export function The416Feature({
         {/* Client story — right */}
         <div className="order-2 flex flex-col justify-between lg:min-h-full lg:pt-2">
           <div>
-            <span className="font-body text-eyebrow font-medium tracking-luxe text-accent uppercase">
+            <span className="font-body text-eyebrow font-medium tracking-luxe text-gold-ink uppercase">
               The Founder
             </span>
 
@@ -176,7 +176,7 @@ export function The416Feature({
             ) : (
               <h2 className="mt-6 max-w-[16ch] text-balance font-display text-[clamp(2.4rem,5.5vw,4.25rem)] leading-[0.98] font-normal tracking-[-0.02em]">
                 The man behind the{" "}
-                <span className="text-accent italic">house.</span>
+                <span className="text-gold-ink italic">house.</span>
               </h2>
             )}
 
@@ -196,7 +196,7 @@ export function The416Feature({
                   direction="bottom"
                   delay={24}
                   stepDuration={0.2}
-                  className="mt-5 max-w-[52ch] font-body text-base leading-relaxed font-light text-foreground/55 md:text-lg"
+                  className="mt-5 max-w-[52ch] font-body text-base leading-relaxed font-light text-foreground/70 md:text-lg"
                 />
               </>
             ) : (
@@ -207,7 +207,7 @@ export function The416Feature({
                   luxury as the baseline, not the exception. 6ES is his signature:
                   the city, worn on skin.
                 </p>
-                <p className="mt-5 max-w-[52ch] font-body text-base leading-relaxed font-light text-foreground/55 md:text-lg">
+                <p className="mt-5 max-w-[52ch] font-body text-base leading-relaxed font-light text-foreground/70 md:text-lg">
                   From the foil-stamped carton to the extrait in the flacon, every
                   detail carries his standard — intentional, unhurried, and built
                   to stand out.
@@ -227,7 +227,7 @@ export function The416Feature({
                 key={m.k}
                 className="flex flex-col gap-3 bg-background/70 py-8 pr-4 backdrop-blur-[1px] sm:px-6 sm:first:pl-0 sm:last:pr-0"
               >
-                <span className="font-body text-eyebrow font-semibold tracking-luxe text-accent uppercase">
+                <span className="font-body text-eyebrow font-semibold tracking-luxe text-gold-ink uppercase">
                   {m.k}
                 </span>
                 <span className="font-body text-sm leading-relaxed font-light text-foreground/60">
@@ -237,7 +237,7 @@ export function The416Feature({
             ))}
           </Reveal>
 
-          <p className="mt-10 font-body text-micro font-light tracking-luxe text-foreground/40 uppercase">
+          <p className="mt-10 font-body text-micro font-light tracking-luxe text-foreground/70 uppercase">
             Fresh &amp; Famous Inc. · {studio.city}
           </p>
         </div>

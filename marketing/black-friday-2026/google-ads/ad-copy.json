@@ -1,0 +1,134 @@
+{
+  "business_name": "Fresh & Famous",
+  "final_url": "https://freshandfamous.com/6es",
+  "headlines": [
+    "6ES Extrait de Parfum $75",
+    "Black Friday: 6ES Now $75",
+    "Was $100, Now $75",
+    "Save $25 on 6ES Perfume",
+    "Ends Cyber Monday, Nov 30",
+    "Luxury Perfume From Toronto",
+    "For Him & For Her, 50 ml",
+    "Long-Lasting Extrait Perfume",
+    "Free Shipping Across Canada",
+    "Boxed and Ready to Gift",
+    "The Richest Pour We Make",
+    "Made in Toronto",
+    "Born to Stand Out",
+    "Shop Fresh & Famous",
+    "Secure Checkout by Stripe"
+  ],
+  "long_headlines": [
+    "Black Friday at Fresh & Famous: 6ES Extrait de Parfum, $100 now $75 until Nov 30",
+    "6ES Extrait de Parfum for Him and Her, made in Toronto. $75 through Cyber Monday",
+    "A long-lasting luxury perfume from Toronto, now $75 for Black Friday"
+  ],
+  "descriptions": [
+    "6ES Extrait de Parfum, For Him and For Her. $100 now $75 until Mon, Nov 30.",
+    "Long-lasting extrait from Toronto, boxed and ready to gift. Free shipping in Canada.",
+    "Save $25 on every bottle of 6ES this Black Friday. Ends Mon, Nov 30, 11:59 PM ET.",
+    "Shop 6ES, Mr Fresh car air fresheners and magnesium body mist. Secure Stripe checkout."
+  ],
+  "short_description": "6ES Extrait de Parfum, $75 until Nov 30. Free shipping.",
+  "callouts": [
+    "Free Shipping in Canada",
+    "Ships to Canada & the US",
+    "Made in Toronto",
+    "Secure Stripe Checkout",
+    "30-Day Returns, Unopened",
+    "Ends Mon, Nov 30"
+  ],
+  "sitelinks": [
+    {
+      "text": "Shop 6ES, Now $75",
+      "url": "https://freshandfamous.com/6es",
+      "desc": [
+        "For Him and For Her, 50 ml",
+        "Black Friday through Nov 30"
+      ]
+    },
+    {
+      "text": "Mr Fresh Car Freshener",
+      "url": "https://freshandfamous.com/shop/mr-fresh-car-air-freshener",
+      "desc": [
+        "Black Ice, $4.99",
+        "On Walmart shelves in the US"
+      ]
+    },
+    {
+      "text": "Caribbean Island Hangs",
+      "url": "https://freshandfamous.com/shop/caribbean-island-car-air-fresheners",
+      "desc": [
+        "12 limited-edition islands",
+        "Gold-edged, $4.99 each"
+      ]
+    },
+    {
+      "text": "Air & Body Mist",
+      "url": "https://freshandfamous.com/shop/mr-fresh-air-body-mist",
+      "desc": [
+        "Eight magnesium-infused scents",
+        "4 fl oz, $9.99"
+      ]
+    }
+  ],
+  "structured_snippet": {
+    "header": "Types",
+    "values": [
+      "Extrait de Parfum",
+      "Car Air Fresheners",
+      "Air & Body Mist",
+      "Air Fresheners"
+    ]
+  },
+  "promotion": {
+    "occasion": "Black Friday",
+    "type": "Monetary discount",
+    "amount": "$25 off",
+    "item": "6ES Extrait",
+    "start": "2026-11-21",
+    "end": "2026-11-30",
+    "url": "https://freshandfamous.com/6es"
+  },
+  "keyword_ideas": {
+    "note": "Starting points only — not volume-researched. The agency should validate in Keyword Planner.",
+    "brand": [
+      "fresh and famous",
+      "fresh & famous perfume",
+      "6es perfume",
+      "6es fragrance",
+      "mr fresh air freshener"
+    ],
+    "sale": [
+      "black friday perfume deals",
+      "black friday perfume canada",
+      "perfume sale toronto",
+      "cyber monday perfume"
+    ],
+    "category": [
+      "extrait de parfum",
+      "long lasting perfume",
+      "luxury perfume toronto",
+      "perfume for him",
+      "perfume for her",
+      "perfume gift set canada"
+    ],
+    "mr_fresh": [
+      "car air freshener",
+      "jamaica car air freshener",
+      "caribbean air freshener",
+      "magnesium body mist"
+    ],
+    "negatives": [
+      "barber",
+      "barbershop",
+      "haircut",
+      "salon",
+      "spa",
+      "jobs",
+      "wholesale",
+      "dupe",
+      "free sample"
+    ]
+  }
+}

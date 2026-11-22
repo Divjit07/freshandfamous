@@ -12,7 +12,7 @@ export function MrFreshBand() {
   const secondary = mistLineup ?? caribbean;
 
   return (
-    <section className="relative overflow-hidden bg-[#0c0a09] text-background">
+    <section className="relative overflow-hidden bg-foreground text-background">
       <div className="mx-auto max-w-[88rem] px-8 py-24 md:px-16 md:py-32">
         <Reveal className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
@@ -26,11 +26,8 @@ export function MrFreshBand() {
               Mr Fresh for the{" "}
               <span className="text-accent italic">ride.</span>
             </h2>
-            <div className="mt-6 inline-flex items-center gap-3 rounded-full border border-accent/45 bg-accent/[0.07] px-5 py-2.5">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-              </span>
+            <div className="mt-6 inline-flex items-center gap-3 border border-accent/45 bg-accent/[0.07] px-4 py-2.5">
+              <span aria-hidden="true" className="h-1.5 w-1.5 bg-accent" />
               <span className="font-body text-eyebrow font-semibold tracking-luxe text-accent uppercase">
                 Now at Walmart · United States
               </span>

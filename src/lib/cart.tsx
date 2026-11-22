@@ -11,6 +11,8 @@ export type CartItem = {
   price: number; // display dollars; the checkout route re-derives the charge
   href: string;
   qty: number;
+  /** Photo for the bag line; optional so older saved bags still load. */
+  image?: string;
 };
 
 const STORAGE_KEY = "ff-cart-v1";
@@ -70,14 +72,44 @@ const getServerItems = () => EMPTY;
 const getLoaded = () => loaded;
 const getServerLoaded = () => false;
 
+// ── Bag drawer ───────────────────────────────────────────────────────
+// Opens on every add so the shopper always sees what's in the bag and the
+// way to checkout, wherever they are on the site.
+let drawerOpen = false;
+const drawerListeners = new Set<() => void>();
+function emitDrawer() {
+  for (const l of drawerListeners) l();
+}
+export function openCart() {
+  drawerOpen = true;
+  emitDrawer();
+}
+export function closeCart() {
+  drawerOpen = false;
+  emitDrawer();
+}
+export function useCartDrawer(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      drawerListeners.add(cb);
+      return () => drawerListeners.delete(cb);
+    },
+    () => drawerOpen,
+    () => false,
+  );
+}
+
 // ── Mutations ────────────────────────────────────────────────────────
 export function addItem(item: Omit<CartItem, "qty">, qty = 1) {
   const existing = items.find((i) => i.id === item.id);
   items = existing
-    ? items.map((i) => (i.id === item.id ? { ...i, qty: i.qty + qty } : i))
+    ? items.map((i) =>
+        i.id === item.id ? { ...i, qty: Math.min(99, i.qty + qty), image: item.image ?? i.image } : i,
+      )
     : [...items, { ...item, qty }];
   persist();
   emit();
+  openCart();
 }
 
 export function setItemQty(id: string, qty: number) {

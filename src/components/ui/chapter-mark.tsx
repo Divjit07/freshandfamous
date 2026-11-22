@@ -16,10 +16,11 @@ export function ChapterMark({
   tone?: "dark" | "bone";
   className?: string;
 }) {
-  const muted = tone === "dark" ? "text-background/45" : "text-secondary/70";
+  const muted = tone === "dark" ? "text-background/60" : "text-secondary";
+  const numeralTone = tone === "dark" ? "text-accent" : "text-gold-ink";
   return (
     <div className={cn("flex items-center gap-4", className)}>
-      <span className="font-display text-lg leading-none text-accent italic">
+      <span className={cn("font-display text-lg leading-none italic", numeralTone)}>
         {numeral}
       </span>
       <span className="h-px w-10 rule-gold sm:w-14" />

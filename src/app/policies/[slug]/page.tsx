@@ -26,6 +26,8 @@ const POLICIES: Record<string, Policy> = {
     title: "Privacy",
     body: [
       "We collect only what an order or an enquiry needs, and we never sell it. Your details stay with the house.",
+      "Payments are processed by Stripe; we never see or store your full card number.",
+      "We use Google Analytics and Google Ads cookies to understand how visitors use the site and to measure our advertising. You can opt out of personalised ads at adssettings.google.com, or block cookies in your browser settings.",
       "You can ask us to show or delete what we hold at any time by writing to concierge@freshandfamous.com.",
     ],
   },
@@ -50,7 +52,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const policy = POLICIES[slug];
-  return { title: policy ? policy.title : "Policies" };
+  return {
+    title: policy ? policy.title : "Policies",
+    alternates: { canonical: `/policies/${slug}` },
+  };
 }
 
 export default async function PolicyPage({

@@ -2,6 +2,8 @@
 
 import {
   Component,
+  createContext,
+  useContext,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -23,8 +25,17 @@ const BottleStage = dynamic(() => import("./bottle-stage"), { ssr: false });
 import { stage } from "./stage-store";
 import { Grain } from "@/components/site/grain";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { formatPrice } from "@/lib/catalog";
+import { SALE } from "@/lib/sale";
+import { usePricing } from "@/components/sale/sale-provider";
+import { PriceTag, SaleCountdown } from "@/components/sale/price-tag";
 
 gsap.registerPlugin(ScrollTrigger);
+
+/** The 6ES wordmark is the page's h1 when the storyboard opens a page, h2 when it's a chapter. */
+const WordmarkTag = createContext<"h1" | "h2">("h1");
+const WORDMARK_CLASS =
+  "mt-4 font-display text-[clamp(4.5rem,16vw,11rem)] leading-[0.9] font-normal tracking-[-0.03em] text-background";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -111,7 +122,7 @@ function StaticHero({
       )}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_62%_42%,rgba(161,98,7,0.22),transparent_72%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_62%_42%,rgba(212,164,58,0.154),transparent_72%)]"
       />
       {/* Legibility scrim — heavy from the bottom for the stacked mobile copy,
           from the left once the copy moves into a column on desktop. */}
@@ -211,7 +222,7 @@ function MobileHero({
       )}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_38%,rgba(161,98,7,0.26),transparent_72%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_38%,rgba(212,164,58,0.182),transparent_72%)]"
       />
 
       {/* Product zone — the turning pair, fixed height, with a caption anchored
@@ -281,6 +292,8 @@ function SceneCopy({
   closingCta?: boolean;
   align?: "left" | "center";
 }) {
+  const sixEs = usePricing("6es");
+  const wordmarkTag = useContext(WordmarkTag);
   return (
     <div
       className={
@@ -299,11 +312,16 @@ function SceneCopy({
         </span>
       )}
 
-      {wordmark && (
-        <h1 className="mt-4 font-display text-[clamp(4.5rem,16vw,11rem)] leading-[0.9] font-normal tracking-[-0.03em] text-background">
-          6ES<span className="align-super text-[0.28em] text-accent">™</span>
-        </h1>
-      )}
+      {wordmark &&
+        (wordmarkTag === "h1" ? (
+          <h1 className={WORDMARK_CLASS}>
+            6ES<span className="align-super text-[0.28em] text-accent">™</span>
+          </h1>
+        ) : (
+          <h2 className={WORDMARK_CLASS}>
+            6ES<span className="align-super text-[0.28em] text-accent">™</span>
+          </h2>
+        ))}
 
       {heading && (
         <h2 className="mt-4 max-w-[16ch] text-balance font-display text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.98] font-normal tracking-[-0.02em] text-background">
@@ -327,9 +345,18 @@ function SceneCopy({
 
       {extra}
 
+      {ctas && <HeroSaleNote />}
+
       {ctas && (
-        <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
-          <ShimmerCta href="/6es">Discover 6ES</ShimmerCta>
+        <div
+          className={cn(
+            "flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6",
+            sixEs?.onSale ? "mt-8 sm:mt-10" : "mt-10",
+          )}
+        >
+          <ShimmerCta href="/6es">
+            {sixEs?.onSale ? `Shop 6ES — ${formatPrice(sixEs.price)}` : "Discover 6ES"}
+          </ShimmerCta>
           <Link
             href="/shop"
             className="group inline-flex w-fit items-center gap-2 border-b border-background/25 pb-1 font-body text-micro font-medium tracking-luxe text-background/80 uppercase transition-colors duration-300 hover:border-accent hover:text-background"
@@ -350,6 +377,23 @@ function SceneCopy({
           <ShimmerCta href="/shop">Enter the house</ShimmerCta>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Black Friday plate for Act 01 — the struck price, the new one, the clock. */
+function HeroSaleNote() {
+  const sixEs = usePricing("6es");
+  if (!sixEs?.onSale) return null;
+  return (
+    <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-8">
+      <span className="font-body text-eyebrow font-semibold tracking-luxe text-accent uppercase">
+        {SALE.name}
+      </span>
+      <span aria-hidden="true" className="h-px w-8 bg-accent/50" />
+      <PriceTag productId="6es" size="lg" />
+      {/* On phones the clock lives in the announcement bar, keeping the CTA above the fold. */}
+      <SaleCountdown className="hidden font-body text-micro font-light tracking-luxe text-background/50 uppercase sm:inline" />
     </div>
   );
 }
@@ -483,7 +527,7 @@ function Storyboard({
   }, []);
 
   return (
-    <div ref={rootRef} className="relative h-[560vh]">
+    <div ref={rootRef} className="relative h-[420vh]">
       <div
         ref={stickyRef}
         className="sticky top-0 h-[100svh] w-full overflow-hidden bg-foreground"
@@ -505,12 +549,12 @@ function Storyboard({
             and its light beam stay the subject. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_52%_46%,rgba(161,98,7,0.10),transparent_74%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_52%_46%,rgba(212,164,58,0.07),transparent_74%)]"
         />
         {/* him — soft gold, echoing the beam */}
         <div
           aria-hidden="true"
-          className="tint-warm pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_95%_90%_at_50%_52%,rgba(161,98,7,0.30),rgba(70,42,12,0.10)_58%,transparent_84%)]"
+          className="tint-warm pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_95%_90%_at_50%_52%,rgba(212,164,58,0.21),rgba(70,42,12,0.10)_58%,transparent_84%)]"
         />
         {/* her — muted plum / mauve, warm enough to sit with the gold */}
         <div
@@ -687,10 +731,10 @@ function Storyboard({
 
               {/* Side captions — outside the bottle column */}
               <div className="absolute inset-x-8 top-[48%] hidden -translate-y-1/2 items-center justify-between md:inset-x-12 md:flex lg:inset-x-20">
-                <span className="font-body text-micro font-medium tracking-luxe text-background/40 uppercase">
+                <span className="font-body text-micro font-medium tracking-luxe text-background/60 uppercase">
                   For Him
                 </span>
-                <span className="font-body text-micro font-medium tracking-luxe text-background/40 uppercase">
+                <span className="font-body text-micro font-medium tracking-luxe text-background/60 uppercase">
                   For Her
                 </span>
               </div>
@@ -721,7 +765,7 @@ function Storyboard({
           aria-hidden="true"
           className="sb-scroll-cue absolute inset-x-0 bottom-6 z-20 flex justify-center"
         >
-          <span className="flex items-center gap-3 font-body text-[0.625rem] font-light tracking-luxe text-background/40 uppercase">
+          <span className="flex items-center gap-3 font-body text-[0.625rem] font-light tracking-luxe text-background/60 uppercase">
             Scroll the story
             <span className="h-8 w-px bg-gradient-to-b from-accent/70 to-transparent" />
           </span>
@@ -755,6 +799,23 @@ function Frame({
 /* -------------------------------------------------------------------------- */
 
 export function Storyboard6ES({
+  heroSrc,
+  stageSrc,
+  chapter = false,
+}: {
+  heroSrc?: string | null;
+  stageSrc?: string | null;
+  /** Set when the storyboard sits below another hero: its wordmark becomes an h2. */
+  chapter?: boolean;
+}) {
+  return (
+    <WordmarkTag.Provider value={chapter ? "h2" : "h1"}>
+      <StoryboardSwitch heroSrc={heroSrc} stageSrc={stageSrc} />
+    </WordmarkTag.Provider>
+  );
+}
+
+function StoryboardSwitch({
   heroSrc,
   stageSrc,
 }: {

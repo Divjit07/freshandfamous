@@ -1,133 +1,198 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { PageIntro } from "@/components/site/page-intro";
-import { LineIndex } from "@/components/home/line-index";
-import { MrFreshSection } from "@/components/shop/mr-fresh-section";
-import { Reveal } from "@/components/ui/reveal";
-import { lines, mrFreshShopLines, formatPrice } from "@/lib/catalog";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Grain } from "@/components/site/grain";
+import { SaleBand } from "@/components/sale/sale-band";
+import { ProductCard } from "@/components/product/product-card";
+import { PRODUCT_PATHS } from "@/lib/catalog";
 import { findAsset } from "@/lib/assets";
-import { AddButton } from "@/components/product/add-button";
+import { SHOP_CATEGORIES, type ShopCategory } from "@/lib/shop-entries";
+import { resolvedEntries } from "@/lib/shop-entries.server";
 
 export const metadata: Metadata = {
-  title: "Shop",
+  title: "Shop Perfume, Car Air Fresheners & Body Mist",
   description:
-    "6ES Extrait, MAG420™ Magnesium Vitamin Air Freshener — plus Mr Fresh car hangs, Caribbean limited islands, and Walmart magnesium mist.",
+    "Shop 6ES™ extrait de parfum, MAG420™ magnesium air freshener, Mr Fresh car air fresheners, Caribbean island hangs and air & body mist. Free shipping in Canada.",
+  alternates: { canonical: "/shop" },
 };
 
-const mag = lines.find((l) => l.id === "mag420")!;
-const houseDuo = findAsset("products/shop-duo");
-
-// Map each MAG420 scent variant to its product image slug
-function magImage(variant: string): string {
-  const map: Record<string, string> = {
-    "Tropical Islands": "/products/mag420-tropical-islands.jpg",
-    "Mother Earth": "/products/mag420-mother-earth.jpg",
-    "Cherry Blossom": "/products/mag420-cherry-blossom.jpg",
-    "Odourless Aura": "/products/mag420-odourless-aura.jpg",
-    "Baby Powder": "/products/mag420-baby-powder.jpg",
-    "Fresh Vanilla": "/products/mag420-fresh-vanilla.jpg",
-    "Ocean Fresh": "/products/mag420-ocean-fresh.jpg",
-  };
-  return map[variant] ?? "/products/mag420.jpg";
-}
+/** One editorial photograph per category — the reason to browse, not another product. */
+const EDITORIAL: Record<ShopCategory, { image: string; alt: string; kicker: string; title: string; line: string; href: string; cta: string }> = {
+  fragrance: {
+    image: "products/6es-unboxing",
+    alt: "A hand lifting 6ES from its carton",
+    kicker: "Ready to gift",
+    title: "Arrives in its carton.",
+    line: "416 foil-stamped on the spine. Toronto, in your hands.",
+    href: PRODUCT_PATHS["6es"],
+    cta: "Shop 6ES",
+  },
+  "air-body": {
+    image: "mr-fresh/retail-mood-garden",
+    alt: "Mr Fresh mist scents among garden props",
+    kicker: "Eight moods",
+    title: "From Ocean Fresh to Baby Powder.",
+    line: "Dressed each morning, carried all day.",
+    href: PRODUCT_PATHS["retail-can"],
+    cta: "Choose a scent",
+  },
+  car: {
+    image: "mr-fresh/black-ice-cabin",
+    alt: "Mr Fresh Black Ice hanging in a car cabin",
+    kicker: "Black Ice",
+    title: "Rides shotgun.",
+    line: "Cool, clean and made for the night drive.",
+    href: PRODUCT_PATHS["car-hang"],
+    cta: "Shop the hang",
+  },
+};
 
 export default function ShopPage() {
+  const unboxSrc = findAsset("products/6es-unboxing");
+  const pairSrc = findAsset("products/6es");
+  const shelf = findAsset("mr-fresh/retail-shelf-mix");
+
   return (
     <div className="bg-foreground text-background">
-      <PageIntro
-        eyebrow="The House"
-        title={
-          <>
-            Everything Fresh &amp;{" "}
-            <span className="text-accent italic">Famous</span> makes.
-          </>
-        }
-        lede="Signature pours upstairs. Mr Fresh downstairs — car hangs, Caribbean limited, and the Walmart can. Same house. Two registers."
-        backgroundSrc={houseDuo}
-        backgroundAlt="6ES For Her and For Him — floating studio portrait"
-      />
-
-      {/* The full range — signature pours + the Mr Fresh retail products */}
-      <section className="mx-auto max-w-[88rem] px-8 pb-28 md:px-16 md:pb-36">
-        <Reveal>
-          <p className="mb-10 font-body text-eyebrow font-medium tracking-luxe text-accent uppercase">
-            The Range
+      {/* Intro */}
+      <section className="relative overflow-hidden">
+        {pairSrc && (
+          <div className="absolute inset-y-0 right-0 hidden w-[58%] lg:block">
+            <Image
+              src={pairSrc}
+              alt="6ES For Her and For Him, floating"
+              fill
+              priority
+              quality={90}
+              sizes="58vw"
+              className="object-cover [object-position:55%_45%]"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-foreground via-foreground/40 to-transparent" />
+            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-foreground to-transparent" />
+          </div>
+        )}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_70%_at_15%_0%,rgba(212,164,58,0.12),transparent_70%)]"
+        />
+        <Grain />
+        <div className="relative mx-auto max-w-[88rem] px-6 pt-32 pb-12 sm:px-10 md:pt-40 lg:px-16 lg:pb-20">
+          <p className="font-body text-micro font-semibold tracking-[0.24em] text-accent uppercase">The house</p>
+          <h1 className="mt-3 max-w-[16ch] font-display text-[clamp(2.8rem,7vw,5.5rem)] leading-[0.92] font-normal tracking-[-0.025em]">
+            Everything Fresh &amp; <span className="text-accent italic">Famous</span> makes.
+          </h1>
+          <p className="mt-5 max-w-[52ch] font-body text-base leading-relaxed font-light text-background/75 md:text-lg">
+            Extrait de parfum for the night, mists for the room and the skin, and hangs for the drive.
+            Free shipping across Canada.
           </p>
-          <LineIndex items={[...lines, ...mrFreshShopLines]} />
-        </Reveal>
-      </section>
-
-      {/* MAG420 — Magnesium Vitamin Air Freshener with product images */}
-      <section
-        id="mag420"
-        className="scroll-mt-24 border-t border-white/10"
-      >
-        <div className="mx-auto max-w-[88rem] px-8 py-24 md:px-16 md:py-32">
-          <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <div className="flex items-center gap-4">
-                <span className="h-px w-12 rule-gold" />
-                <span className="font-body text-eyebrow font-medium tracking-luxe text-accent uppercase">
-                  MAG420™ — Magnesium Vitamin
-                </span>
-              </div>
-              <h2 className="mt-6 font-display text-[clamp(2rem,5vw,3.5rem)] leading-none font-normal">
-                Wellness, bottled.
-              </h2>
-              <p className="mt-5 max-w-[54ch] font-body text-base leading-relaxed font-light text-background/60">
-                A clean, magnesium-infused formula in seven signature scents designed to refresh your space. $9.99 CAD each.
-              </p>
-            </div>
-            <span className="font-body text-lg font-medium text-background shrink-0">
-              {formatPrice(mag.price)} CAD
-            </span>
-          </Reveal>
-
-          <Reveal
-            stagger
-            className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7"
-          >
-            {mag.variants.map((variant) => (
-              <div
-                key={variant}
-                className="group flex flex-col gap-0 overflow-hidden border border-white/10 rounded-[4px] bg-foreground transition-colors duration-300 hover:border-accent/30"
-              >
-                {/* Product image */}
-                <div className="relative aspect-square w-full overflow-hidden bg-white">
-                  <Image
-                    src={magImage(variant)}
-                    alt={`MAG420™ ${variant} — Magnesium Vitamin Air Freshener`}
-                    fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 14vw"
-                    className="object-contain p-2 transition-transform duration-500 ease-[var(--ease-quiet)] group-hover:scale-[1.05]"
-                  />
-                </div>
-                {/* Name + CTA */}
-                <div className="flex flex-col gap-3 p-4">
-                  <span className="font-display text-sm leading-tight text-background">
-                    {variant}
-                  </span>
-                  <AddButton
-                    className="w-full"
-                    label={`Add — ${formatPrice(mag.price)}`}
-                    item={{
-                      id: `mag420:${variant.toLowerCase().replace(/\s+/g, "-")}`,
-                      productId: "mag420",
-                      name: mag.name,
-                      variant,
-                      unit: mag.unit,
-                      price: mag.price,
-                      href: "/shop#mag420",
-                    }}
-                  />
-                </div>
-              </div>
-            ))}
-          </Reveal>
         </div>
       </section>
 
-      <MrFreshSection />
+      {/* Category bar — stays in reach while browsing */}
+      <nav
+        aria-label="Shop by category"
+        className="sticky top-[var(--header-h,5.75rem)] z-30 border-y border-white/10 bg-foreground/92 backdrop-blur-xl"
+      >
+        <ul className="mx-auto flex max-w-[88rem] gap-1 overflow-x-auto px-4 [scrollbar-width:none] sm:px-8 lg:px-14 [&::-webkit-scrollbar]:hidden">
+          {SHOP_CATEGORIES.map((c) => (
+            <li key={c.id} className="shrink-0">
+              <a
+                href={`#${c.id}`}
+                className="flex min-h-12 items-center px-3 font-body text-micro font-medium tracking-[0.16em] text-background/85 uppercase transition-colors hover:text-accent"
+              >
+                {c.name}
+              </a>
+            </li>
+          ))}
+          <li className="shrink-0">
+            <Link
+              href="/6es"
+              className="flex min-h-12 items-center gap-2 px-3 font-body text-micro font-semibold tracking-[0.16em] text-accent uppercase"
+            >
+              <span aria-hidden="true" className="h-1.5 w-1.5 bg-accent" />
+              Black Friday
+            </Link>
+          </li>
+        </ul>
+      </nav>
+
+      <SaleBand imageSrc={unboxSrc} imageAlt="A hand lifting 6ES from its carton" className="border-t-0" />
+
+      {SHOP_CATEGORIES.map((c) => {
+        const entries = resolvedEntries(c.id);
+        const ed = EDITORIAL[c.id];
+        const edSrc = findAsset(ed.image);
+        return (
+          <section key={c.id} id={c.id} aria-labelledby={`${c.id}-title`} className="scroll-mt-[calc(var(--header-h,6rem)+4rem)] py-14 md:py-20">
+            <div className="mx-auto max-w-[88rem] px-6 sm:px-10 lg:px-16">
+              <div className="flex flex-col gap-2 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-between">
+                <h2 id={`${c.id}-title`} className="font-display text-[clamp(2.2rem,5vw,3.5rem)] leading-none font-normal tracking-[-0.02em]">
+                  {c.name}
+                </h2>
+                <p className="max-w-[44ch] font-body text-sm font-light text-background/70 md:text-right md:text-base">{c.line}</p>
+              </div>
+
+              <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {entries.map((e) => (
+                  <li key={e.key}>
+                    <ProductCard entry={e} />
+                  </li>
+                ))}
+                {edSrc && (
+                  <li className="sm:col-span-2 lg:col-span-1">
+                    <Link href={ed.href} className="group relative flex h-full min-h-[22rem] flex-col justify-end overflow-hidden bg-ink-2 p-6 md:p-7">
+                      <Image
+                        src={edSrc}
+                        alt={ed.alt}
+                        fill
+                        sizes="(max-width: 1024px) 92vw, 30vw"
+                        className="object-cover transition-transform duration-[900ms] ease-[var(--ease-quiet)] group-hover:scale-[1.04]"
+                      />
+                      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/55 to-transparent" />
+                      <div className="relative">
+                        <p className="font-body text-micro font-semibold tracking-[0.2em] text-accent uppercase">{ed.kicker}</p>
+                        <p className="mt-2 font-display text-[2rem] leading-[1.02]">{ed.title}</p>
+                        <p className="mt-2 font-body text-sm font-light text-background/80">{ed.line}</p>
+                        <span className="mt-5 inline-flex items-center gap-2 font-body text-micro font-semibold tracking-[0.14em] text-accent uppercase">
+                          {ed.cta}
+                          <ArrowRight aria-hidden="true" size={14} strokeWidth={1.5} className="transition-transform group-hover:translate-x-0.5" />
+                        </span>
+                      </div>
+                    </Link>
+                  </li>
+                )}
+              </ul>
+            </div>
+          </section>
+        );
+      })}
+
+      {/* Retail credibility */}
+      {shelf && (
+        <section aria-labelledby="walmart-title" className="border-t border-white/10">
+          <div className="mx-auto grid max-w-[88rem] items-center gap-10 px-6 py-16 sm:px-10 md:grid-cols-2 md:py-24 lg:px-16">
+            <div className="relative aspect-[4/3] overflow-hidden bg-ink-2">
+              <Image src={shelf} alt="Mr Fresh Air & Body Mist on a Walmart shelf" fill sizes="(max-width: 768px) 92vw, 44vw" className="object-cover" />
+            </div>
+            <div>
+              <p className="font-body text-micro font-semibold tracking-[0.24em] text-accent uppercase">Mr Fresh · Retail</p>
+              <h2 id="walmart-title" className="mt-3 max-w-[16ch] font-display text-[clamp(2.2rem,5vw,3.5rem)] leading-[0.98] font-normal">
+                On Walmart shelves across the United States.
+              </h2>
+              <p className="mt-5 max-w-[46ch] font-body text-base leading-relaxed font-light text-background/75">
+                The everyday side of Fresh &amp; Famous. Buy it here and we ship to Canada and the US, or pick it up off the shelf.
+              </p>
+              <Link
+                href={PRODUCT_PATHS["retail-can"]}
+                className="mt-7 inline-flex min-h-12 items-center gap-2 border border-accent px-6 font-body text-micro font-semibold tracking-[0.14em] text-accent uppercase transition-colors hover:bg-accent hover:text-foreground"
+              >
+                Shop the mist <ArrowRight aria-hidden="true" size={14} strokeWidth={1.5} />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

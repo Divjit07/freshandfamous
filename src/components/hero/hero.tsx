@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -133,7 +134,7 @@ export function Hero({ productSrc }: { productSrc?: string | null }) {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_38%_50%_at_72%_48%,rgba(161,98,7,0.28),transparent_70%)] md:bg-[radial-gradient(ellipse_30%_55%_at_72%_50%,rgba(161,98,7,0.3),transparent_68%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_38%_50%_at_72%_48%,rgba(212,164,58,0.196),transparent_70%)] md:bg-[radial-gradient(ellipse_30%_55%_at_72%_50%,rgba(212,164,58,0.21),transparent_68%)]"
       />
       <div
         aria-hidden="true"
@@ -197,7 +198,7 @@ export function Hero({ productSrc }: { productSrc?: string | null }) {
           </h1>
 
           <div className="hero-lift mt-9 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8 md:mt-11">
-            <a
+            <Link
               href="/shop"
               className="group relative inline-flex w-fit items-center gap-3 overflow-hidden border border-accent/70 px-8 py-4 font-body text-micro font-medium tracking-luxe text-accent uppercase transition-colors duration-500 ease-[var(--ease-quiet)] hover:text-foreground"
             >
@@ -213,7 +214,7 @@ export function Hero({ productSrc }: { productSrc?: string | null }) {
               >
                 &rarr;
               </span>
-            </a>
+            </Link>
 
             <p className="font-body text-micro font-light leading-relaxed text-background/55 uppercase">
               50ml &middot; 1.7 fl oz
@@ -241,7 +242,7 @@ export function Hero({ productSrc }: { productSrc?: string | null }) {
 
             {/* Plinth: a lit gold line with its own reflection */}
             <div className="mt-5 h-px w-[70%] rule-gold" />
-            <div className="mt-4 font-body text-eyebrow font-medium tracking-luxe text-background/45 uppercase">
+            <div className="mt-4 font-body text-eyebrow font-medium tracking-luxe text-background/60 uppercase">
               Toronto &middot; MMXXVI
             </div>
           </div>
@@ -253,7 +254,7 @@ export function Hero({ productSrc }: { productSrc?: string | null }) {
         aria-hidden="true"
         className="hero-lift hero-scrollcue absolute inset-x-0 bottom-6 z-20 hidden justify-center md:flex"
       >
-        <span className="flex items-center gap-3 font-body text-[0.625rem] font-light tracking-luxe text-background/40 uppercase">
+        <span className="flex items-center gap-3 font-body text-[0.625rem] font-light tracking-luxe text-background/60 uppercase">
           Scroll
           <span className="h-8 w-px bg-gradient-to-b from-accent/70 to-transparent" />
         </span>
@@ -285,7 +286,7 @@ function Rail({
       className={`hero-rail pointer-events-none absolute top-1/2 z-10 hidden -translate-y-1/2 lg:block ${className}`}
     >
       <span
-        className="block font-body text-[0.625rem] font-light tracking-luxe whitespace-nowrap text-background/40 uppercase"
+        className="block font-body text-[0.625rem] font-light tracking-luxe whitespace-nowrap text-background/60 uppercase"
         style={{
           writingMode: "vertical-rl",
           transform: side === "left" ? "rotate(180deg)" : undefined,

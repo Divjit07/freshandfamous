@@ -54,7 +54,7 @@ export function PageIntro({
       ) : (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_50%_-10%,rgba(161,98,7,0.14),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_50%_-10%,rgba(212,164,58,0.098),transparent_70%)]"
         />
       )}
       <Grain />

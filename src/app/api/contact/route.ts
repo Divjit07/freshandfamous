@@ -25,8 +25,18 @@ export async function POST(req: Request) {
   }
 
   const key = process.env.RESEND_API_KEY;
-  // No email service wired yet — accept gracefully so the form still confirms.
-  if (!key) return Response.json({ ok: true, delivered: false });
+  // No mail service wired: say so and let the form hand the customer a
+  // prefilled email — never confirm a message that went nowhere.
+  if (!key) {
+    console.error("Contact form submitted but RESEND_API_KEY is not set.");
+    return Response.json(
+      {
+        error: "Our message desk is offline for a moment. Email the concierge directly and a real person will reply.",
+        fallback: true,
+      },
+      { status: 503 },
+    );
+  }
 
   const resend = new Resend(key);
   const to = process.env.CONTACT_TO_EMAIL ?? "concierge@freshandfamous.com";
@@ -42,7 +52,14 @@ export async function POST(req: Request) {
     });
     return Response.json({ ok: true, delivered: true });
   } catch (err) {
-    const errMessage = err instanceof Error ? err.message : "Could not send.";
-    return Response.json({ error: errMessage }, { status: 500 });
+    // Real reason to the logs; a calm message (and the email fallback) to the customer.
+    console.error("Contact email failed:", err);
+    return Response.json(
+      {
+        error: "We couldn't send that just now. Email the concierge directly and we'll reply.",
+        fallback: true,
+      },
+      { status: 500 },
+    );
   }
 }

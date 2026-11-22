@@ -19,6 +19,13 @@
      surfaces explicitly rather than flipping --background per scheme. */
   --color-bone: #fafaf9;
   --color-gold: #D4A43A;
+  /* Raised ink — cards, drawers, the bar. One step above the page, same hue. */
+  --color-ink-2: #15120f;
+  /* Deep gold for pressed / hover fills on the accent. Same hue as the accent. */
+  --color-gold-deep: #b98a26;
+  /* The brand gold (PRD #A16207) for gold text on bone — #D4A43A is only 2.2:1
+     there; this is 4.7:1. One gold, two strengths: bright on ink, deep on bone. */
+  --color-gold-ink: #a16207;
 
   /* Type */
   --font-display: "Cormorant", ui-serif, Georgia, serif;
@@ -110,6 +117,16 @@
     animation: ff-aurora-c 26s ease-in-out infinite alternate;
   }
 
+}
+
+/* Product photo swap — starts visible, settles in. */
+@keyframes ff-fade {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes ff-aurora-a {

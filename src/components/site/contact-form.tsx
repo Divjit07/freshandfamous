@@ -5,14 +5,18 @@ import { cn } from "@/lib/utils";
 
 type Status = "idle" | "submitting" | "success" | "error";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CONCIERGE = "concierge@freshandfamous.com";
 
 const fieldClass =
-  "w-full border-b border-white/20 bg-transparent py-3 font-body text-base font-light text-background placeholder:text-background/35 transition-colors duration-300 focus:border-accent focus:outline-none";
+  "w-full border-b border-white/20 bg-transparent py-3 font-body text-base font-light text-background placeholder:text-background/60 transition-colors duration-300 focus:border-accent focus:outline-none";
 
 export function ContactForm() {
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
+  // Set when the server has no mail service — offer a prefilled email instead
+  // of pretending the message was sent.
+  const [mailFallback, setMailFallback] = useState(false);
 
   function set(key: keyof typeof values, v: string) {
     setValues((s) => ({ ...s, [key]: v }));
@@ -34,6 +38,7 @@ export function ContactForm() {
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
+        if (data.fallback) setMailFallback(true);
         throw new Error(data.error || "Could not send. Try again.");
       }
       setStatus("success");
@@ -116,19 +121,29 @@ export function ContactForm() {
       </div>
 
       {error && (
-        <p role="alert" className="font-body text-micro text-accent">
-          {error}
-        </p>
+        <div role="alert" className="flex flex-col gap-3">
+          <p className="font-body text-sm leading-relaxed text-accent">{error}</p>
+          {mailFallback && (
+            <a
+              href={`mailto:${CONCIERGE}?subject=${encodeURIComponent(
+                `Enquiry from ${values.name}`,
+              )}&body=${encodeURIComponent(values.message)}`}
+              className="w-fit border-b border-accent/40 pb-1 font-body text-micro font-medium tracking-luxe text-accent uppercase transition-colors duration-300 hover:border-accent"
+            >
+              {`Email ${CONCIERGE} →`}
+            </a>
+          )}
+        </div>
       )}
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="group relative flex w-fit items-center gap-3 overflow-hidden border border-accent px-8 py-4 font-body text-micro font-semibold tracking-luxe text-accent uppercase transition-colors duration-500 ease-[var(--ease-quiet)] hover:text-foreground disabled:opacity-50"
+        className="group relative flex w-fit items-center gap-3 overflow-hidden border border-accent px-8 py-4 font-body text-micro font-semibold tracking-luxe text-accent uppercase transition-colors duration-500 ease-[var(--ease-quiet)] hover:text-foreground focus-visible:text-foreground disabled:opacity-50"
       >
         <span
           aria-hidden="true"
-          className="absolute inset-0 origin-left scale-x-0 bg-accent transition-transform duration-500 ease-[var(--ease-quiet)] group-hover:scale-x-100"
+          className="absolute inset-0 origin-left scale-x-0 bg-accent transition-transform duration-500 ease-[var(--ease-quiet)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
         />
         <span className="relative">
           {status === "submitting" ? "Sending…" : "Send message"}

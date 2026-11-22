@@ -3,11 +3,13 @@ import Image from "next/image";
 import { PageIntro } from "@/components/site/page-intro";
 import { Grain } from "@/components/site/grain";
 import { Reveal } from "@/components/ui/reveal";
+import { ShopSixEsCta } from "@/components/sale/sale-band";
 
 export const metadata: Metadata = {
   title: "Famous — Celebrity Endorsements",
   description:
     "Fresh & Famous in the city. See the faces, events, and moments where Mr Fresh became part of the culture — from Toronto stages to global platforms.",
+  alternates: { canonical: "/famous" },
 };
 
 const PROMO_IMAGES = Array.from({ length: 20 }, (_, i) => ({
@@ -34,7 +36,7 @@ export default function FamousPage() {
       <section className="relative overflow-hidden border-t border-white/10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_20%_40%,rgba(161,98,7,0.12),transparent_65%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_20%_40%,rgba(212,164,58,0.084),transparent_65%)]"
         />
         <Grain />
 
@@ -260,12 +262,7 @@ export default function FamousPage() {
             <p className="mt-6 font-body text-base leading-relaxed font-light text-background/60 max-w-[48ch] mx-auto">
               Fresh &amp; Famous is more than a scent — it&apos;s the signature of everyone who&apos;s been in the room and made it count.
             </p>
-            <a
-              href="/6es"
-              className="mt-10 inline-flex items-center gap-2 border border-accent px-8 py-4 font-body text-micro font-semibold tracking-luxe text-accent uppercase transition-all duration-300 hover:bg-accent hover:text-foreground"
-            >
-              Shop 6ES™
-            </a>
+            <ShopSixEsCta className="mt-10" />
           </Reveal>
         </div>
       </section>

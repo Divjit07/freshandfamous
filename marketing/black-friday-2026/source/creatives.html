@@ -1,0 +1,324 @@
+<!doctype html>
+<!--
+  Fresh & Famous — Black Friday 2026 creative templates.
+  Rendered to exact pixel sizes by render.mjs. Real product photography only:
+  the 6ES label is never redrawn (PRD §5 rule 1). One gold (#D4A43A) — the site accent.
+  Open with #<format>, e.g. creatives.html#display-300x250
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=block"
+  rel="stylesheet"
+/>
+<style>
+  :root {
+    --ink: #0c0a09;
+    --bone: #fafaf9;
+    --gold: #d4a43a;
+    --gold-soft: rgba(212, 164, 58, 0.55);
+    --display: "Cormorant", Georgia, serif;
+    --body: "Montserrat", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--ink); overflow: hidden; }
+  body { -webkit-font-smoothing: antialiased; }
+
+  .ad { position: relative; overflow: hidden; background: var(--ink); color: var(--bone); font-family: var(--body); }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scrim { position: absolute; inset: 0; pointer-events: none; }
+  .grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .frame { position: absolute; pointer-events: none; border: 1px solid rgba(212,164,58,.28); }
+
+  .wm { font-weight: 700; letter-spacing: .26em; text-transform: uppercase; white-space: nowrap; }
+  .eb { display: flex; align-items: center; color: var(--gold); font-weight: 500; letter-spacing: .3em; text-transform: uppercase; white-space: nowrap; }
+  .eb .rule { display: inline-block; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .t { font-family: var(--display); font-weight: 400; line-height: .9; letter-spacing: -.02em; }
+  .t sup { font-size: .26em; color: var(--gold); vertical-align: top; position: relative; top: .35em; margin-left: .04em; letter-spacing: 0; }
+  .sub { font-family: var(--display); font-style: italic; font-weight: 400; color: rgba(250,250,249,.86); line-height: 1.05; }
+  .price { display: flex; align-items: baseline; white-space: nowrap; }
+  .price s { font-weight: 300; color: rgba(250,250,249,.46); text-decoration-color: rgba(250,250,249,.55); text-decoration-thickness: 1px; }
+  .price b { font-family: var(--display); font-weight: 500; color: var(--bone); line-height: .9; }
+  .note { font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: rgba(250,250,249,.62); white-space: nowrap; }
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+    background: var(--gold); color: var(--ink); font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+  }
+  .cta i { font-style: normal; margin-left: .7em; }
+  .url { font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: rgba(250,250,249,.72); white-space: nowrap; }
+  .abs { position: absolute; }
+  .col { display: flex; flex-direction: column; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  const IMG = {
+    beam: "../../../public/celebrity/famous-hero-bg.jpg",
+    duo: "../../../public/products/6es.jpg",
+    cartons: "../../../public/the-416/cartons.jpg",
+    unbox: "../../../public/products/6es-unboxing.jpg",
+    logo: "../../../public/logo.png",
+  };
+  const COPY = {
+    eyebrow: "Black Friday",
+    was: "$100",
+    now: "$75",
+    ends: "Ends Mon, Nov 30",
+    through: "Through Cyber Monday",
+    cta: "Shop now",
+    url: "freshandfamous.com",
+  };
+
+  const h = (s) => s; // template passthrough
+  const eb = (size, rule) =>
+    `<div class="eb" style="font-size:${size}px">${rule ? `<span class="rule" style="width:${rule}px;margin-right:${Math.round(size * 1.1)}px"></span>` : ""}${COPY.eyebrow}</div>`;
+  const title = (size) => `<div class="t" style="font-size:${size}px">6ES<sup>™</sup></div>`;
+  const sub = (size, mt = 0) => `<div class="sub" style="font-size:${size}px;margin-top:${mt}px">Extrait de Parfum</div>`;
+  const price = (was, now, gap, mt = 0) =>
+    `<div class="price" style="gap:${gap}px;margin-top:${mt}px"><s style="font-size:${was}px">${COPY.was}</s><b style="font-size:${now}px">${COPY.now}</b></div>`;
+  const note = (size, mt = 0, text = COPY.ends) => `<div class="note" style="font-size:${size}px;margin-top:${mt}px">${text}</div>`;
+  const cta = (size, padY, padX, mt = 0, arrow = true) =>
+    `<div class="cta" style="font-size:${size}px;padding:${padY}px ${padX}px;margin-top:${mt}px">${COPY.cta}${arrow ? "<i>→</i>" : ""}</div>`;
+  const wm = (size, color = "var(--bone)") => `<div class="wm" style="font-size:${size}px;color:${color}">Fresh &amp; Famous</div>`;
+  const bg = (key, pos, scale = 1, extra = "") =>
+    `<img class="bg" src="${IMG[key]}" style="object-position:${pos};${scale !== 1 ? `transform:scale(${scale});transform-origin:${pos};` : ""}${extra}" />`;
+  const scrim = (css) => `<div class="scrim" style="background:${css}"></div>`;
+  /* A photo band pinned to the top that fades into ink — type sits below it,
+     never on the bottle. Beam bottle centre ≈ x 72%; duo centre ≈ x 48%. */
+  const stage = (key, height, pos, fade = 0.32, top = 0) => `
+    <div class="abs" style="left:0;right:0;top:${top}px;height:${height}px;overflow:hidden">
+      <img class="bg" src="${IMG[key]}" style="object-position:${pos}" />
+      <div class="scrim" style="background:linear-gradient(180deg, ${top ? "#0c0a09 0%" : "rgba(12,10,9,.35) 0%"}, rgba(12,10,9,0) ${top ? 26 : 18}%, rgba(12,10,9,0) ${Math.round((1 - fade) * 100)}%, #0c0a09 100%)"></div>
+    </div>`;
+  const grain = `<div class="grain"></div>`;
+  const frame = (inset) => `<div class="frame" style="inset:${inset}px"></div>`;
+
+  // ---- Formats --------------------------------------------------------------
+  const F = {};
+
+  /* Site share card + Facebook/LinkedIn link preview. */
+  F["og-1200x630"] = () => h(`
+    ${bg("beam", "78% 55%", 1.08)}
+    ${scrim("linear-gradient(90deg, #0c0a09 0%, rgba(12,10,9,.94) 34%, rgba(12,10,9,.35) 62%, rgba(12,10,9,0) 80%)")}
+    ${scrim("linear-gradient(0deg, rgba(12,10,9,.6), transparent 30%)")}
+    ${grain}
+    <div class="abs" style="left:72px;top:58px">${wm(15)}</div>
+    <div class="abs col" style="left:72px;top:150px">
+      ${eb(17, 44)}
+      <div style="margin-top:26px">${title(150)}</div>
+      ${sub(40, 10)}
+      ${price(30, 104, 22, 30)}
+    </div>
+    <div class="abs" style="left:72px;bottom:52px;display:flex;align-items:center;gap:22px">
+      ${note(14, 0, COPY.through)}<span style="width:1px;height:14px;background:rgba(250,250,249,.25)"></span><div class="url" style="font-size:14px">${COPY.url}</div>
+    </div>
+  `);
+
+  /* Google Ads — uploaded image ads (text allowed, ≤150 KB). */
+  F["display-300x250"] = () => h(`
+    ${bg("beam", "74% 58%", 1.0)}
+    ${scrim("linear-gradient(90deg, rgba(12,10,9,.96) 0%, rgba(12,10,9,.8) 42%, rgba(12,10,9,.05) 75%)")}
+    ${grain}
+    <div class="abs" style="left:20px;top:20px">${wm(8.5)}</div>
+    <div class="abs col" style="left:20px;top:54px">
+      ${eb(9.5, 18)}
+      <div style="margin-top:9px">${title(58)}</div>
+      ${sub(15, 3)}
+      ${price(13, 40, 9, 10)}
+    </div>
+    <div class="abs" style="left:20px;bottom:18px">${cta(9.5, 9, 14)}</div>
+    ${frame(6)}
+  `);
+
+  F["display-336x280"] = () => h(`
+    ${bg("beam", "74% 58%", 1.0)}
+    ${scrim("linear-gradient(90deg, rgba(12,10,9,.96) 0%, rgba(12,10,9,.8) 42%, rgba(12,10,9,.05) 75%)")}
+    ${grain}
+    <div class="abs" style="left:22px;top:22px">${wm(9)}</div>
+    <div class="abs col" style="left:22px;top:60px">
+      ${eb(10.5, 20)}
+      <div style="margin-top:10px">${title(66)}</div>
+      ${sub(17, 3)}
+      ${price(14, 46, 10, 12)}
+    </div>
+    <div class="abs" style="left:22px;bottom:20px">${cta(10, 10, 16)}</div>
+    ${frame(7)}
+  `);
+
+  F["display-728x90"] = () => h(`
+    ${bg("beam", "70% 62%", 1.0, "left:auto;right:-40px;width:330px;")}
+    ${scrim("linear-gradient(90deg, #0c0a09 0%, #0c0a09 52%, rgba(12,10,9,.2) 78%, rgba(12,10,9,.55) 100%)")}
+    ${grain}
+    <div class="abs" style="left:22px;top:0;bottom:0;display:flex;align-items:center;gap:22px">
+      <div class="col" style="gap:6px">${wm(9)}${eb(9.5, 0)}</div>
+      <span style="width:1px;height:46px;background:rgba(212,164,58,.4)"></span>
+      <div class="col">${title(44)}<div class="sub" style="font-size:13px;margin-top:1px">Extrait de Parfum</div></div>
+      ${price(15, 42, 10, 0)}
+    </div>
+    <div class="abs" style="right:20px;top:0;bottom:0;display:flex;align-items:center">${cta(9.5, 11, 16)}</div>
+    ${frame(4)}
+  `);
+
+  F["display-970x250"] = () => h(`
+    ${bg("beam", "76% 56%", 1.0)}
+    ${scrim("linear-gradient(90deg, #0c0a09 0%, rgba(12,10,9,.92) 40%, rgba(12,10,9,.2) 66%, rgba(12,10,9,0) 80%)")}
+    ${grain}
+    <div class="abs" style="left:44px;top:36px">${wm(11)}</div>
+    <div class="abs" style="left:44px;bottom:38px;display:flex;align-items:flex-end;gap:34px">
+      <div class="col">${eb(12, 26)}<div style="margin-top:12px">${title(92)}</div>${sub(22, 4)}</div>
+      <div class="col" style="padding-bottom:6px">${price(18, 62, 14, 0)}${note(10.5, 10)}</div>
+    </div>
+    <div class="abs" style="right:44px;bottom:42px">${cta(12, 14, 24)}</div>
+    ${frame(8)}
+  `);
+
+  F["display-300x600"] = () => h(`
+    ${stage("beam", 330, "92% 50%", 0.3)}
+    ${grain}
+    <div class="abs" style="left:0;right:0;top:24px;display:flex;justify-content:center">${wm(10)}</div>
+    <div class="abs col" style="left:26px;right:26px;bottom:28px">
+      ${eb(11, 22)}
+      <div style="margin-top:12px">${title(80)}</div>
+      ${sub(20, 4)}
+      ${price(16, 54, 12, 14)}
+      ${note(9.5, 10)}
+      <div style="margin-top:20px">${cta(11, 13, 0)}</div>
+    </div>
+    ${frame(8)}
+    <style>#root .cta{width:100%}</style>
+  `);
+
+  F["display-160x600"] = () => h(`
+    ${stage("beam", 300, "81% 50%", 0.3)}
+    ${grain}
+    <div class="abs" style="left:0;right:0;top:20px;display:flex;justify-content:center">${wm(7.2)}</div>
+    <div class="abs col" style="left:16px;right:16px;bottom:22px">
+      ${eb(9, 0)}
+      <div style="margin-top:10px">${title(58)}</div>
+      ${sub(14.5, 3)}
+      ${price(13, 40, 8, 12)}
+      ${note(7.6, 9, "Ends Nov 30")}
+      <div style="margin-top:16px">${cta(8.6, 11, 0, 0, false)}</div>
+    </div>
+    ${frame(5)}
+    <style>#root .cta{width:100%}</style>
+  `);
+
+  F["display-320x50"] = () => h(`
+    ${scrim("#0c0a09")}
+    <div class="abs" style="left:12px;top:0;bottom:0;display:flex;align-items:center;gap:10px">
+      <div class="eb" style="font-size:8.5px;letter-spacing:.22em">${COPY.eyebrow}</div>
+      <span style="width:1px;height:22px;background:rgba(212,164,58,.4)"></span>
+      <div class="t" style="font-size:24px;line-height:1">6ES</div>
+      ${price(10, 24, 6, 0)}
+    </div>
+    <div class="abs" style="right:10px;top:0;bottom:0;display:flex;align-items:center">${cta(8, 8, 10, 0, false)}</div>
+    ${frame(2)}
+  `);
+
+  F["display-320x100"] = () => h(`
+    ${bg("beam", "64% 60%", 1.0, "left:auto;right:84px;width:150px;")}
+    ${scrim("linear-gradient(90deg, #0c0a09 0%, #0c0a09 34%, rgba(12,10,9,.1) 58%, #0c0a09 82%)")}
+    <div class="abs col" style="left:14px;top:13px">
+      ${eb(8.5, 0)}
+      <div class="t" style="font-size:38px;margin-top:6px">6ES<sup>™</sup></div>
+      ${price(11, 26, 7, 4)}
+    </div>
+    <div class="abs" style="right:12px;top:0;bottom:0;display:flex;align-items:center">${cta(8.2, 9, 11, 0, false)}</div>
+    ${frame(3)}
+  `);
+
+  /* Social — Instagram feed, square, and story. */
+  F["instagram-1080x1350"] = () => h(`
+    ${stage("duo", 840, "42% 50%", 0.3)}
+    ${grain}
+    <div class="abs" style="left:0;right:0;top:64px;display:flex;justify-content:center">${wm(20)}</div>
+    <div class="abs col" style="left:84px;right:84px;bottom:84px">
+      ${eb(24, 56)}
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:24px">
+        <div class="col">${title(190)}${sub(46, 8)}</div>
+        <div class="col" style="align-items:flex-end;padding-bottom:12px">${price(38, 140, 22, 0)}</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:40px;padding-top:30px;border-top:1px solid rgba(212,164,58,.32)">
+        ${note(19, 0, "For Her · For Him · " + COPY.ends)}<div class="url" style="font-size:19px">${COPY.url}</div>
+      </div>
+    </div>
+    ${frame(28)}
+  `);
+
+  F["instagram-1080x1080"] = () => h(`
+    ${bg("beam", "70% 56%", 1.0)}
+    ${scrim("linear-gradient(90deg, #0c0a09 0%, rgba(12,10,9,.9) 38%, rgba(12,10,9,.1) 66%, rgba(12,10,9,0) 82%)")}
+    ${grain}
+    <div class="abs" style="left:84px;top:84px">${wm(19)}</div>
+    <div class="abs col" style="left:84px;top:300px">
+      ${eb(23, 52)}
+      <div style="margin-top:28px">${title(196)}</div>
+      ${sub(48, 10)}
+      ${price(36, 136, 22, 40)}
+    </div>
+    <div class="abs" style="left:84px;bottom:84px;display:flex;align-items:center;gap:26px">
+      ${note(18, 0, COPY.through)}<span style="width:1px;height:18px;background:rgba(250,250,249,.25)"></span><div class="url" style="font-size:18px">${COPY.url}</div>
+    </div>
+    ${frame(28)}
+  `);
+
+  /* Story: the top ~250px and bottom ~200px sit under Instagram's UI — keep
+     type out of both. */
+  F["story-1080x1920"] = () => h(`
+    ${stage("beam", 1120, "94% 50%", 0.3, 170)}
+    ${grain}
+    <div class="abs col" style="left:0;right:0;top:250px;align-items:center">${wm(22)}<div style="margin-top:30px">${eb(26, 0)}</div></div>
+    <div class="abs col" style="left:96px;right:96px;bottom:230px;align-items:center;text-align:center">
+      ${title(190)}
+      ${sub(54, 8)}
+      ${price(44, 150, 24, 36)}
+      ${note(21, 26, "For Her · For Him · " + COPY.ends)}
+      <div style="margin-top:52px">${cta(24, 30, 62)}</div>
+      <div class="url" style="font-size:20px;margin-top:28px">${COPY.url}</div>
+    </div>
+    ${frame(34)}
+  `);
+
+  /* Google Ads — Responsive display / Performance Max image assets.
+     Google recommends no overlaid text, logos or buttons on these — the ad
+     system writes the copy. So these are clean, graded product crops. */
+  const clean = (key, pos, scale = 1) => () => h(`${bg(key, pos, scale)}${grain}`);
+  F["rda-landscape-1200x628-beam"] = clean("beam", "62% 55%", 1.0);
+  F["rda-square-1200x1200-beam"] = clean("beam", "64% 54%", 1.0);
+  F["rda-portrait-960x1200-beam"] = clean("beam", "64% 54%", 1.0);
+  F["rda-landscape-1200x628-duo"] = clean("duo", "58% 50%", 1.0);
+  F["rda-square-1200x1200-duo"] = clean("duo", "60% 50%", 1.0);
+  F["rda-portrait-960x1200-duo"] = clean("duo", "60% 50%", 1.0);
+  F["rda-landscape-1200x628-cartons"] = clean("cartons", "50% 50%", 1.0);
+  F["rda-square-1200x1200-cartons"] = clean("cartons", "50% 50%", 1.0);
+  F["rda-landscape-1200x628-gift"] = clean("unbox", "60% 50%", 1.0);
+  F["rda-square-1200x1200-gift"] = clean("unbox", "58% 50%", 1.0);
+
+  /* Logo assets — the brand's own mark on house black. */
+  F["logo-1200x1200"] = () => h(`<img class="abs" src="${IMG.logo}" style="left:90px;top:90px;width:1020px;height:1020px;object-fit:contain" />`);
+  F["logo-1200x300"] = () => h(`<img class="abs" src="${IMG.logo}" style="left:50%;top:50%;width:1150px;height:1150px;transform:translate(-50%,-50%);object-fit:contain" />`);
+
+  // ---- Mount ----------------------------------------------------------------
+  const key = decodeURIComponent(location.hash.slice(1));
+  const [w, hgt] = key.match(/(\d+)x(\d+)/).slice(1).map(Number);
+  const root = document.getElementById("root");
+  root.className = "ad";
+  root.style.width = w + "px";
+  root.style.height = hgt + "px";
+  root.innerHTML = F[key]();
+  window.__FORMATS__ = Object.keys(F);
+  Promise.all([
+    document.fonts.ready,
+    ...[...document.images].map((img) => (img.complete ? 1 : new Promise((r) => { img.onload = img.onerror = r; }))),
+  ]).then(() => { document.body.dataset.ready = "1"; });
+</script>
+</body>
+</html>

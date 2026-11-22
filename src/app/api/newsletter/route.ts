@@ -17,8 +17,14 @@ export async function POST(req: Request) {
   }
 
   const key = process.env.RESEND_API_KEY;
-  // No email service wired yet — accept gracefully so the form still confirms.
-  if (!key) return Response.json({ ok: true, delivered: false });
+  // No mail service wired: don't collect an address we can't keep.
+  if (!key) {
+    console.error("Newsletter signup received but RESEND_API_KEY is not set.");
+    return Response.json(
+      { error: "Sign-ups open shortly. Write to concierge@freshandfamous.com and we'll add you." },
+      { status: 503 },
+    );
+  }
 
   const resend = new Resend(key);
   const audienceId = process.env.RESEND_AUDIENCE_ID;
@@ -38,7 +44,10 @@ export async function POST(req: Request) {
     }
     return Response.json({ ok: true, delivered: true });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Could not subscribe.";
-    return Response.json({ error: message }, { status: 500 });
+    console.error("Newsletter signup failed:", err);
+    return Response.json(
+      { error: "We couldn't add you just now. Please try again in a moment." },
+      { status: 500 },
+    );
   }
 }

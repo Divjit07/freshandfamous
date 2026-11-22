@@ -3,20 +3,16 @@ import Image from "next/image";
 import { Grain } from "@/components/site/grain";
 import { Reveal } from "@/components/ui/reveal";
 import { SixEsShowcase } from "@/components/product/six-es-showcase";
-import { sixEsNotes } from "@/lib/catalog";
 import { findAsset } from "@/lib/assets";
+import { ProductJsonLd } from "@/components/seo/product-json-ld";
+import { JsonLd, breadcrumbJsonLd } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
-  title: "6ES™ Extrait de Parfum",
+  title: "6ES™ Extrait de Parfum for Him & Her, 50 ml",
   description:
-    "The signature. An extrait concentration built to last the night — For Her and For Him, 50ml.",
+    "6ES™ long-lasting extrait de parfum from Toronto. For Him: pineapple, vanilla, sandalwood. For Her: raspberry, mango, cashmere. 50 ml, free shipping in Canada.",
+  alternates: { canonical: "/6es" },
 };
-
-const PYRAMID = [
-  { label: "Head", notes: sixEsNotes.head },
-  { label: "Heart", notes: sixEsNotes.heart },
-  { label: "Base", notes: sixEsNotes.base },
-];
 
 export default function SixEsPage() {
   const images = {
@@ -53,11 +49,28 @@ export default function SixEsPage() {
 
   return (
     <div className="bg-foreground text-background">
+      <ProductJsonLd
+        productId="6es"
+        name="6ES™ Extrait de Parfum"
+        description="A long-lasting extrait de parfum from Toronto in two expressions, For Him and For Her. 50 ml / 1.7 fl oz."
+        path="/6es"
+        images={[images["For Her"], images["For Him"], floatSrc, unboxSrc].filter((x): x is string => Boolean(x))}
+        brand="Fresh & Famous"
+        category="Health & Beauty > Personal Care > Cosmetics > Perfume & Cologne"
+        variants={["For Her", "For Him"]}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Shop", path: "/shop" },
+          { name: "6ES™ Extrait de Parfum", path: "/6es" },
+        ])}
+      />
       {/* Product — variant-linked visual + buy controls */}
       <section className="relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_40%_55%_at_28%_45%,rgba(161,98,7,0.2),transparent_68%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_40%_55%_at_28%_45%,rgba(212,164,58,0.14),transparent_68%)]"
         />
         <Grain />
         <div className="relative mx-auto max-w-[88rem] px-8 pt-36 pb-24 md:px-16 md:pt-44 md:pb-32">
@@ -118,50 +131,6 @@ export default function SixEsPage() {
           </div>
         </section>
       )}
-
-      {/* The accord */}
-      <section className="border-t border-white/10">
-        <div className="mx-auto max-w-[88rem] px-8 py-24 md:px-16 md:py-32">
-          <Reveal>
-            <div className="flex items-center gap-4">
-              <span className="h-px w-12 rule-gold" />
-              <span className="font-body text-eyebrow font-medium tracking-luxe text-accent uppercase">
-                The Accord
-              </span>
-            </div>
-            <h2 className="mt-6 max-w-[16ch] text-balance font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.02] font-normal">
-              Read from the top down, it tells the night.
-            </h2>
-          </Reveal>
-
-          <Reveal
-            stagger
-            as="ul"
-            className="mt-14 grid gap-px overflow-hidden border-y border-white/10 md:grid-cols-3"
-          >
-            {PYRAMID.map((tier) => (
-              <li
-                key={tier.label}
-                className="flex flex-col gap-5 bg-foreground py-9 md:px-8 md:first:pl-0"
-              >
-                <span className="font-body text-eyebrow font-semibold tracking-luxe text-accent uppercase">
-                  {tier.label}
-                </span>
-                <ul className="flex flex-col gap-2.5">
-                  {tier.notes.map((n) => (
-                    <li
-                      key={n}
-                      className="font-display text-2xl leading-tight font-light text-background/85"
-                    >
-                      {n}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </Reveal>
-        </div>
-      </section>
     </div>
   );
 }

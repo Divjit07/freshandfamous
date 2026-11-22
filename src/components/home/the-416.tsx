@@ -32,7 +32,7 @@ export function The416({ skylineSrc }: { skylineSrc?: string | null }) {
       {/* Signature atmosphere: a low gold glow off one corner, then grain. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_15%,rgba(161,98,7,0.16),transparent_65%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_15%,rgba(212,164,58,0.112),transparent_65%)]"
       />
       <Grain />
 
@@ -40,7 +40,7 @@ export function The416({ skylineSrc }: { skylineSrc?: string | null }) {
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 font-display text-[42vw] leading-none font-semibold tracking-[-0.04em] text-transparent select-none md:-top-16 md:text-[34vw]"
-        style={{ WebkitTextStroke: "1px rgba(161,98,7,0.22)" }}
+        style={{ WebkitTextStroke: "1px rgba(212,164,58,0.154)" }}
       >
         416
       </span>
@@ -80,7 +80,7 @@ export function The416({ skylineSrc }: { skylineSrc?: string | null }) {
           ))}
         </Reveal>
 
-        <p className="mt-14 font-body text-micro font-light tracking-luxe text-background/40 uppercase">
+        <p className="mt-14 font-body text-micro font-light tracking-luxe text-background/60 uppercase">
           {studio.coords}
         </p>
       </div>

@@ -5,11 +5,13 @@ import { Grain } from "@/components/site/grain";
 import { Reveal } from "@/components/ui/reveal";
 import { studio } from "@/lib/catalog";
 import { findAsset } from "@/lib/assets";
+import { SaleBand } from "@/components/sale/sale-band";
 
 export const metadata: Metadata = {
   title: "The 416",
   description:
     "6ES for the 6ix. The area code, the skyline, the city — pressed into the object itself.",
+  alternates: { canonical: "/the-416" },
 };
 
 const STORY = [
@@ -45,13 +47,13 @@ export default function The416Page() {
       <section className="relative overflow-hidden border-t border-white/10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_10%,rgba(161,98,7,0.14),transparent_65%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_10%,rgba(212,164,58,0.098),transparent_65%)]"
         />
         <Grain />
         <span
           aria-hidden="true"
           className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 font-display text-[44vw] leading-none font-semibold tracking-[-0.04em] text-transparent select-none md:text-[32vw]"
-          style={{ WebkitTextStroke: "1px rgba(161,98,7,0.18)" }}
+          style={{ WebkitTextStroke: "1px rgba(212,164,58,0.126)" }}
         >
           416
         </span>
@@ -95,12 +97,17 @@ export default function The416Page() {
             <p className="font-display text-2xl font-light text-background/80 md:text-3xl">
               {studio.name} · {studio.street}
             </p>
-            <p className="font-body text-micro font-light tracking-luxe text-background/40 uppercase">
+            <p className="font-body text-micro font-light tracking-luxe text-background/60 uppercase">
               {studio.city} — {studio.coords}
             </p>
           </Reveal>
         </div>
       </section>
+
+      <SaleBand
+        imageSrc={findAsset("products/6es-unboxing")}
+        imageAlt="Unboxing 6ES For Him from the black carton"
+      />
     </div>
   );
 }

@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Reach the house. Fresh & Famous Inc., Hudson's Bay Centre, 2 Bloor Street East, Toronto.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
@@ -37,7 +38,7 @@ export default function ContactPage() {
                 <br />
                 {studio.city}
               </address>
-              <p className="mt-4 font-body text-micro font-light tracking-luxe text-background/40 uppercase">
+              <p className="mt-4 font-body text-micro font-light tracking-luxe text-background/60 uppercase">
                 {studio.coords}
               </p>
             </div>

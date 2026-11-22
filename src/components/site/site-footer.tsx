@@ -60,10 +60,10 @@ export function SiteFooter() {
         <div className="mt-16 h-px w-full rule-gold opacity-40 md:mt-24" />
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-body text-micro font-light text-background/40 uppercase">
-            &copy; {new Date().getFullYear()} Fresh &amp; Famous Inc.
+          <p className="font-body text-micro font-light text-background/60 uppercase">
+            {`© ${new Date().getFullYear()} Fresh & Famous Inc.`}
           </p>
-          <p className="font-body text-micro font-light text-background/40 uppercase">
+          <p className="font-body text-micro font-light text-background/60 uppercase">
             Toronto &middot; The 416
           </p>
         </div>

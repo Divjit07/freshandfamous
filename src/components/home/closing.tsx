@@ -13,7 +13,7 @@ export function Closing() {
             <ChapterMark numeral="IV" label="The List" tone="bone" />
             <h2 className="mt-8 max-w-[15ch] text-balance font-display text-[clamp(2.5rem,7vw,5rem)] leading-[0.98] font-normal tracking-[-0.02em]">
               Born in Toronto. Built for the{" "}
-              <span className="text-accent italic">world.</span>
+              <span className="text-gold-ink italic">world.</span>
             </h2>
             <p className="mt-8 max-w-[42ch] font-body text-base leading-relaxed font-light text-secondary">
               New releases, restocks and the occasional letter from the house.
