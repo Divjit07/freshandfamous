@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Cormorant, Montserrat } from "next/font/google";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SaleProvider } from "@/components/sale/sale-provider";
@@ -10,9 +11,12 @@ import { JsonLd, siteJsonLd } from "@/components/seo/json-ld";
 import { resolvedEntries } from "@/lib/shop-entries.server";
 import "./globals.css";
 
-// Share card: the Black Friday card while the sale is live at build time, the
+const display = Cormorant({ subsets: ["latin"], variable: "--font-cormorant" });
+const body = Montserrat({ subsets: ["latin"], variable: "--font-montserrat" });
+
+// Share card: the sale card while the sale is live at build time, the
 // evergreen card otherwise. (Redeploy once after the sale to swap it back.)
-const ogImage = isSaleLive() ? "/og-black-friday.jpg" : findAsset("og");
+const ogImage = isSaleLive() ? "/og-christmas.jpg" : findAsset("og");
 
 const DESCRIPTION =
   "Shop 6ES™ Extrait de Parfum for Him and Her, a long-lasting luxury perfume made in Toronto, plus Mr Fresh car air fresheners. Free shipping in Canada.";
@@ -52,7 +56,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-CA" className="h-full antialiased">
+    <html lang="en-CA" className={`${display.variable} ${body.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-foreground text-background">
         <JsonLd data={siteJsonLd()} />
         <GoogleTag />

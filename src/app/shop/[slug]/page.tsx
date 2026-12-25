@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Grain } from "@/components/site/grain";
-import { Reveal } from "@/components/ui/reveal";
 import { ProductShowcase } from "@/components/product/product-showcase";
 import { ProductJsonLd } from "@/components/seo/product-json-ld";
 import { JsonLd, breadcrumbJsonLd } from "@/components/seo/json-ld";
@@ -109,12 +107,7 @@ export default async function ProductPageRoute({
 
       {/* Product — photograph, price, variant, buy */}
       <section className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_40%_55%_at_28%_45%,rgba(212,164,58,0.112),transparent_68%)]"
-        />
-        <Grain />
-        <div className="relative mx-auto max-w-[88rem] px-8 pt-36 pb-24 md:px-16 md:pt-44 md:pb-28">
+        <div className="relative mx-auto max-w-[88rem] px-5 pt-24 pb-14 md:px-16 md:pt-28 md:pb-20">
           <ProductShowcase
             images={images}
             product={{
@@ -138,25 +131,25 @@ export default async function ProductPageRoute({
 
       {/* Details, shipping and returns */}
       <section className="border-t border-white/10">
-        <div className="mx-auto grid max-w-[88rem] gap-14 px-8 py-20 md:px-16 md:py-28 lg:grid-cols-2 lg:gap-24">
-          <Reveal>
+        <div className="mx-auto grid max-w-[88rem] gap-14 px-5 py-14 md:px-16 md:py-20 lg:grid-cols-2 lg:gap-24">
+          <div>
             <h2 className="font-display text-[clamp(1.9rem,4vw,2.75rem)] leading-[1.02] font-normal">
               The details
             </h2>
             <dl className="mt-8 border-t border-white/10">
               {[...page.details, [page.variantLabel === "Island" ? "Islands available" : "Scents available", page.variants.map((v) => v.name).join(", ")] as [string, string]].map(([k, v]) => (
                 <div key={k} className="grid gap-1 border-b border-white/10 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                  <dt className="font-body text-eyebrow font-medium tracking-luxe text-accent uppercase">{k}</dt>
-                  <dd className="font-body text-base font-light text-background/75">{v}</dd>
+                  <dt className="font-body text-eyebrow font-medium text-accent">{k}</dt>
+                  <dd className="font-body text-base font-normal text-background/75">{v}</dd>
                 </div>
               ))}
             </dl>
-          </Reveal>
-          <Reveal delay={0.08}>
+          </div>
+          <div>
             <h2 className="font-display text-[clamp(1.9rem,4vw,2.75rem)] leading-[1.02] font-normal">
               Shipping &amp; returns
             </h2>
-            <div className="mt-8 flex max-w-[52ch] flex-col gap-4 font-body text-base leading-relaxed font-light text-background/70">
+            <div className="mt-8 flex max-w-[52ch] flex-col gap-4 font-body text-base leading-relaxed font-normal text-background/70">
               <p>
                 Complimentary shipping on every order across Canada. Orders leave
                 the studio within two business days and travel tracked. We also
@@ -169,35 +162,35 @@ export default async function ProductPageRoute({
                 <Link href="/contact" className="border-b border-white/20 pb-0.5 transition-colors hover:border-accent hover:text-accent">Ask the house</Link>
               </p>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
       {/* Gallery */}
       {gallery.length > 0 && (
         <section className="border-t border-white/10">
-          <div className="mx-auto max-w-[88rem] px-8 py-20 md:px-16 md:py-28">
-            <Reveal stagger as="ul" className={`grid gap-4 md:gap-5 ${gallery.length > 1 ? "md:grid-cols-2" : ""}`}>
+          <div className="mx-auto max-w-[88rem] px-5 py-14 md:px-16 md:py-20">
+            <ul className={`grid gap-4 md:gap-5 ${gallery.length > 1 ? "md:grid-cols-2" : ""}`}>
               {gallery.map((g) => (
                 <li key={g.image} className="relative aspect-[4/5] overflow-hidden rounded-[2px] md:aspect-[16/11]">
-                  <Image src={g.src} alt={g.alt} fill quality={95} sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+                  <Image src={g.src} alt={g.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
                   <div aria-hidden="true" className="pointer-events-none absolute inset-0 border border-white/10" />
                 </li>
               ))}
-            </Reveal>
+            </ul>
           </div>
         </section>
       )}
 
       {/* More from the house */}
       <section className="border-t border-white/10">
-        <div className="mx-auto max-w-[88rem] px-8 py-20 md:px-16 md:py-28">
-          <Reveal>
+        <div className="mx-auto max-w-[88rem] px-5 py-14 md:px-16 md:py-20">
+          <div>
             <h2 className="font-display text-[clamp(1.9rem,4vw,2.75rem)] leading-[1.02] font-normal">
               More from the house
             </h2>
-          </Reveal>
-          <Reveal stagger as="ul" className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+          </div>
+          <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
             {others.map((o) => (
               <li key={o.href}>
                 <Link href={o.href} className="group flex h-full flex-col border border-white/10 transition-colors duration-500 hover:border-accent/50">
@@ -208,13 +201,13 @@ export default async function ProductPageRoute({
                   </div>
                   <div className="flex flex-1 flex-col gap-2 p-4 md:p-5">
                     <h3 className="font-display text-lg leading-tight transition-colors duration-500 group-hover:text-accent md:text-xl">{o.name}</h3>
-                    <p className="font-body text-sm font-light text-background/55 italic">{o.tagline}</p>
+                    <p className="font-body text-sm font-normal text-background/70 italic">{o.tagline}</p>
                     <div className="mt-auto pt-3"><PriceTag productId={o.productId} /></div>
                   </div>
                 </Link>
               </li>
             ))}
-          </Reveal>
+          </ul>
         </div>
       </section>
     </div>

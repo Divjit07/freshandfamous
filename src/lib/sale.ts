@@ -1,11 +1,11 @@
-// Black Friday 2026 — the single source of truth for the sale.
+// Christmas 2026 — the single source of truth for the sale.
 //
 // Isomorphic on purpose: the checkout route reads it on the server to decide
 // what Stripe charges, and the storefront reads it in the browser to decide
 // what the customer sees. Both use the same clock rule, so the moment the sale
 // ends, prices revert everywhere — no redeploy, no one has to remember.
 //
-// Times are fixed instants (Toronto is on EST, UTC−5, all of late November).
+// Times are fixed instants (Toronto is on EST, UTC−5, all of late December).
 
 export type Sale = {
   id: string;
@@ -23,13 +23,13 @@ export type Sale = {
 };
 
 export const SALE: Sale = {
-  id: "black-friday-2026",
-  name: "Black Friday",
-  startsAt: Date.parse("2026-11-21T00:00:00-05:00"),
-  // Runs through Cyber Monday: Mon Nov 30, 11:59:59 PM in Toronto.
-  endsAt: Date.parse("2026-12-01T00:00:00-05:00"),
-  endsLabel: "Mon, Nov 30 · 11:59 PM ET",
-  lastDay: "2026-11-30",
+  id: "christmas-2026",
+  name: "Christmas",
+  startsAt: Date.parse("2026-12-25T00:00:00-05:00"),
+  // Runs through New Year's Eve: Thu Dec 31, 11:59:59 PM in Toronto.
+  endsAt: Date.parse("2027-01-01T00:00:00-05:00"),
+  endsLabel: "Thu, Dec 31 · 11:59 PM ET",
+  lastDay: "2026-12-31",
   prices: { "6es": 75 },
 };
 

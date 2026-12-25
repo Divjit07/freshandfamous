@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap");
+/* Hallmark · redesign: full · theme: brand (PRD palette and faces kept) · genre: editorial */
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
@@ -28,8 +28,8 @@
   --color-gold-ink: #a16207;
 
   /* Type */
-  --font-display: "Cormorant", ui-serif, Georgia, serif;
-  --font-body: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-body: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-body);
 
   /* Display scale — Cormorant. Tight leading, it has a tall x-height at size. */
@@ -47,12 +47,10 @@
   --text-display-xl--letter-spacing: -0.025em;
 
   /* Body scale — Montserrat */
-  --text-eyebrow: 0.6875rem;
+  --text-eyebrow: 0.875rem;
   --text-eyebrow--line-height: 1.4;
-  --text-eyebrow--letter-spacing: 0.24em;
-  --text-micro: 0.75rem;
-  --text-micro--line-height: 1.6;
-  --text-micro--letter-spacing: 0.08em;
+  --text-micro: 0.875rem;
+  --text-micro--line-height: 1.5;
 
   /* Letter-spacing utilities for the luxury register */
   --tracking-luxe: 0.18em;
@@ -63,6 +61,11 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
   }
@@ -71,7 +74,7 @@
     background-color: var(--color-foreground);
     color: var(--color-background);
     font-family: var(--font-body);
-    font-weight: 300;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -82,15 +85,17 @@
   h3 {
     font-family: var(--font-display);
     font-weight: 400;
+    text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   ::selection {
     background-color: var(--color-accent);
-    color: var(--color-background);
+    color: var(--color-foreground);
   }
 
   :focus-visible {
-    outline: 1px solid var(--color-accent);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
 }
@@ -106,17 +111,6 @@
     );
   }
 
-  /* Slow gold aurora for the 416 founder chapter — bg-only, never on type. */
-  .ff-aurora > div:nth-child(1) {
-    animation: ff-aurora-a 18s ease-in-out infinite alternate;
-  }
-  .ff-aurora > div:nth-child(2) {
-    animation: ff-aurora-b 22s ease-in-out infinite alternate;
-  }
-  .ff-aurora > div:nth-child(3) {
-    animation: ff-aurora-c 26s ease-in-out infinite alternate;
-  }
-
 }
 
 /* Product photo swap — starts visible, settles in. */
@@ -126,33 +120,6 @@
   }
   to {
     opacity: 1;
-  }
-}
-
-@keyframes ff-aurora-a {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(8%, 12%, 0) scale(1.12);
-  }
-}
-
-@keyframes ff-aurora-b {
-  from {
-    transform: translate3d(0, 0, 0) scale(1.05);
-  }
-  to {
-    transform: translate3d(-10%, 8%, 0) scale(1);
-  }
-}
-
-@keyframes ff-aurora-c {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(6%, -10%, 0) scale(1.15);
   }
 }
 

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Grain } from "@/components/site/grain";
 import { CartView } from "@/components/cart/cart-view";
 import { findAsset } from "@/lib/assets";
 import {
@@ -55,11 +54,6 @@ function cartThumbs(): Record<string, string | null> {
 export default function CartPage() {
   return (
     <div className="relative overflow-hidden bg-foreground text-background">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_45%_45%_at_50%_20%,rgba(212,164,58,0.07),transparent_70%)]"
-      />
-      <Grain />
       <div className="relative">
         <CartView thumbs={cartThumbs()} />
       </div>

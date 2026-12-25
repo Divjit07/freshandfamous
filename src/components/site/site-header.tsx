@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { openCart, useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/catalog";
 import { SALE } from "@/lib/sale";
@@ -137,7 +137,7 @@ export function SiteHeader({ menu }: { menu: HeaderMenu }) {
                 <Link
                   href="/6es"
                   className={cn(
-                    "flex min-h-11 items-center gap-2 px-3 font-body text-micro font-semibold tracking-[0.16em] uppercase transition-colors",
+                    "flex min-h-11 items-center gap-2 px-3 font-body text-micro font-semibold transition-colors",
                     onSale ? "text-accent hover:text-background" : "text-background/85 hover:text-background",
                   )}
                 >
@@ -152,7 +152,7 @@ export function SiteHeader({ menu }: { menu: HeaderMenu }) {
                   aria-expanded={shopOpen}
                   aria-controls="shop-menu"
                   onClick={clickShop}
-                  className="flex min-h-11 items-center gap-1.5 px-3 font-body text-micro font-medium tracking-[0.16em] text-background/85 uppercase transition-colors hover:text-background aria-expanded:text-background"
+                  className="flex min-h-11 items-center gap-1.5 px-3 font-body text-micro font-medium text-background/85 transition-colors hover:text-background aria-expanded:text-background"
                 >
                   Shop
                   <ChevronDown aria-hidden="true" size={14} strokeWidth={1.5} className={cn("transition-transform duration-300", shopOpen && "rotate-180")} />
@@ -163,7 +163,7 @@ export function SiteHeader({ menu }: { menu: HeaderMenu }) {
                   <Link
                     href={item.href}
                     aria-current={pathname === item.href ? "page" : undefined}
-                    className="flex min-h-11 items-center px-3 font-body text-micro font-medium tracking-[0.16em] text-background/85 uppercase transition-colors hover:text-background aria-[current=page]:text-accent"
+                    className="flex min-h-11 items-center px-3 font-body text-micro font-medium text-background/85 transition-colors hover:text-background aria-[current=page]:text-accent"
                   >
                     {item.label}
                   </Link>
@@ -215,11 +215,11 @@ export function SiteHeader({ menu }: { menu: HeaderMenu }) {
                 <Link
                   href={`/shop#${c.id}`}
                   onClick={() => setShopOpen(false)}
-                  className="font-body text-micro font-semibold tracking-[0.2em] text-accent uppercase hover:text-background"
+                  className="font-body text-micro font-semibold text-accent hover:text-background"
                 >
                   {c.name}
                 </Link>
-                <p className="mt-2 max-w-[26ch] font-body text-sm font-light text-background/65">{c.line}</p>
+                <p className="mt-2 max-w-[26ch] font-body text-sm font-normal text-background/70">{c.line}</p>
                 <ul className="mt-5 flex flex-col gap-1">
                   {c.entries.map((e) => (
                     <li key={e.key}>
@@ -232,10 +232,10 @@ export function SiteHeader({ menu }: { menu: HeaderMenu }) {
             <MenuPromo image={menu.promoImage} onNavigate={() => setShopOpen(false)} />
           </div>
           <div className="border-t border-white/10">
-            <div className="mx-auto flex max-w-[90rem] items-center justify-between px-10 py-4 font-body text-micro tracking-[0.14em] text-background/70 uppercase">
+            <div className="mx-auto flex max-w-[90rem] items-center justify-between px-10 py-4 font-body text-micro text-background/70">
               <span>Free shipping across Canada · Secure checkout by Stripe · 30-day returns</span>
               <Link href="/shop" onClick={() => setShopOpen(false)} className="inline-flex items-center gap-2 font-semibold text-accent hover:text-background">
-                Shop everything <ArrowRight aria-hidden="true" size={14} strokeWidth={1.5} />
+                Shop everything
               </Link>
             </div>
           </div>
@@ -256,7 +256,7 @@ export function SiteHeader({ menu }: { menu: HeaderMenu }) {
 
           {byCategory.map((c) => (
             <section key={c.id} className="mt-8" aria-labelledby={`m-${c.id}`}>
-              <h2 id={`m-${c.id}`} className="font-body text-micro font-semibold tracking-[0.2em] text-accent uppercase">
+              <h2 id={`m-${c.id}`} className="font-body text-micro font-semibold text-accent">
                 {c.name}
               </h2>
               <ul className="mt-3 flex flex-col">
@@ -271,7 +271,7 @@ export function SiteHeader({ menu }: { menu: HeaderMenu }) {
 
           <Link
             href="/shop"
-            className="mt-6 flex min-h-12 items-center justify-center border border-white/20 font-body text-micro font-semibold tracking-[0.16em] text-background uppercase"
+            className="mt-6 flex min-h-12 items-center justify-center border border-white/20 font-body text-micro font-semibold text-background"
           >
             Shop everything
           </Link>
@@ -281,12 +281,11 @@ export function SiteHeader({ menu }: { menu: HeaderMenu }) {
               <li key={item.href} className="border-b border-white/10">
                 <Link href={item.href} className="flex min-h-14 items-center justify-between font-display text-2xl text-background/90">
                   {item.label}
-                  <ArrowRight aria-hidden="true" size={16} strokeWidth={1.25} className="text-accent" />
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="mt-auto pt-10 font-body text-micro leading-relaxed text-background/60">
+          <p className="mt-auto pt-10 font-body text-micro leading-relaxed text-background/70">
             Free shipping across Canada · Secure checkout by Stripe · 30-day returns on unopened product
           </p>
         </nav>
@@ -320,7 +319,7 @@ function MenuProduct({ entry, large = false, onNavigate }: { entry: CardEntry; l
         <span className={cn("leading-tight text-background transition-colors group-hover:text-accent", large ? "font-display text-xl" : "font-display text-lg")}>
           {entry.name}
         </span>
-        <span className="mt-0.5 truncate font-body text-xs text-background/60">{entry.detail}</span>
+        <span className="mt-0.5 truncate font-body text-xs text-background/70">{entry.detail}</span>
       </span>
       <PriceTag productId={entry.productId} className="shrink-0 [&_span]:text-base" />
     </Link>
@@ -337,12 +336,12 @@ function MenuPromo({ image, onNavigate }: { image: string | null; onNavigate: ()
       )}
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/60 to-transparent" />
       <div className="relative">
-        <p className="font-body text-micro font-semibold tracking-[0.2em] text-accent uppercase">{onSale ? SALE.name : "The signature"}</p>
+        <p className="font-body text-micro font-semibold text-accent">{onSale ? SALE.name : "The signature"}</p>
         <p className="mt-2 font-display text-3xl leading-tight">6ES™ Extrait de Parfum</p>
         <div className="mt-3 flex items-center justify-between gap-4">
           <PriceTag productId="6es" />
-          <span className="inline-flex items-center gap-2 font-body text-micro font-semibold tracking-[0.14em] text-accent uppercase">
-            Shop now <ArrowRight aria-hidden="true" size={14} strokeWidth={1.5} className="transition-transform group-hover:translate-x-0.5" />
+          <span className="inline-flex items-center gap-2 font-body text-micro font-semibold text-accent">
+            Shop now
           </span>
         </div>
       </div>
@@ -361,16 +360,16 @@ function MobilePromo({ image }: { image: string | null }) {
         </span>
       )}
       <span className="flex flex-1 flex-col justify-center gap-1.5 p-4">
-        <span className="font-body text-[0.6875rem] font-semibold tracking-[0.2em] text-accent uppercase">{SALE.name}</span>
+        <span className="font-body text-[0.6875rem] font-semibold text-accent">{SALE.name}</span>
         <span className="font-display text-2xl leading-tight">6ES™ Extrait</span>
         <span className="flex items-baseline gap-2">
           <span className="font-display text-3xl leading-none">{formatPrice(sixEs.price)}</span>
-          <s className="font-body text-sm text-background/60 decoration-background/60">
+          <s className="font-body text-sm text-background/70 decoration-background/60">
             <span className="sr-only">Regular price </span>
             {formatPrice(sixEs.was)}
           </s>
         </span>
-        <SaleCountdown compact className="font-body text-xs tracking-[0.1em] text-background/70 uppercase" />
+        <SaleCountdown compact className="font-body text-xs text-background/70" />
       </span>
     </Link>
   );

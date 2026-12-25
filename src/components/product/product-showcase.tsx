@@ -100,7 +100,6 @@ export function ProductShowcase({
               alt={`${product.name} — ${variant.name}`}
               fill
               priority
-              quality={95}
               sizes="(max-width: 1024px) 92vw, 560px"
               className={cn(
                 "animate-[ff-fade_600ms_var(--ease-quiet)_both]",
@@ -122,7 +121,7 @@ export function ProductShowcase({
       {/* Details + buy */}
       <div className="flex min-w-0 flex-col justify-center">
         <nav aria-label="Breadcrumb" className="mb-8">
-          <ol className="flex flex-wrap items-center gap-2 font-body text-micro font-light tracking-luxe text-background/50 uppercase">
+          <ol className="flex flex-wrap items-center gap-2 font-body text-micro font-normal text-background/70">
             <li><Link href="/" className="transition-colors hover:text-accent">Home</Link></li>
             <li aria-hidden="true">/</li>
             <li><Link href="/shop" className="transition-colors hover:text-accent">Shop</Link></li>
@@ -131,20 +130,14 @@ export function ProductShowcase({
           </ol>
         </nav>
 
-        <div className="flex items-center gap-4">
-          <span className="h-px w-12 rule-gold" />
-          <span className="font-body text-eyebrow font-medium tracking-luxe text-accent uppercase">
-            {product.eyebrow}
-          </span>
-        </div>
 
         <h1 className="mt-6 text-balance font-display text-[clamp(2.4rem,5.4vw,4rem)] leading-[0.98] font-normal tracking-[-0.02em]">
           {product.h1}
         </h1>
-        <p className="mt-4 font-display text-2xl leading-tight font-light text-background/85 italic">
+        <p className="mt-4 font-display text-2xl leading-tight font-light text-background/85">
           {product.tagline}
         </p>
-        <div className="mt-5 flex max-w-[48ch] flex-col gap-3 font-body text-base leading-relaxed font-light text-background/65">
+        <div className="mt-5 flex max-w-[48ch] flex-col gap-3 font-body text-base leading-relaxed font-normal text-background/70">
           {product.intro.map((p) => (
             <p key={p}>{p}</p>
           ))}
@@ -152,21 +145,21 @@ export function ProductShowcase({
 
         <div className="mt-9 flex flex-wrap items-baseline gap-x-4 gap-y-2">
           <PriceTag productId={product.productId} size="lg" />
-          <span className="font-body text-micro font-light tracking-luxe text-background/50 uppercase">
+          <span className="font-body text-micro font-normal text-background/70">
             {product.unit}
           </span>
         </div>
 
         {single ? (
           <p className="mt-8 font-body text-sm text-background/70">
-            <span className="font-medium tracking-luxe text-accent uppercase">{product.variantLabel}</span>
+            <span className="font-medium text-accent">{product.variantLabel}</span>
             <span className="mx-3 text-background/30">·</span>
             {variant.name}
-            {variant.note && <span className="text-background/50"> — {variant.note}</span>}
+            {variant.note && <span className="text-background/70"> — {variant.note}</span>}
           </p>
         ) : (
           <fieldset className="mt-8">
-            <legend className="font-body text-eyebrow font-medium tracking-luxe text-accent uppercase">
+            <legend className="font-body text-eyebrow font-medium text-accent">
               Choose your {product.variantLabel.toLowerCase()}
             </legend>
             <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -179,10 +172,10 @@ export function ProductShowcase({
                     onClick={() => setVariantSlug(v.slug)}
                     aria-pressed={active}
                     className={cn(
-                      "min-h-12 border px-3 py-3 text-left font-body text-micro font-medium tracking-[0.08em] uppercase transition-colors duration-300 ease-[var(--ease-quiet)]",
+                      "min-h-12 border px-3 py-3 text-left font-body text-micro font-medium transition-colors duration-300 ease-[var(--ease-quiet)]",
                       active
                         ? "border-accent bg-accent/10 text-accent"
-                        : "border-white/15 text-background/65 hover:border-white/35 hover:text-background",
+                        : "border-white/15 text-background/70 hover:border-white/35 hover:text-background",
                     )}
                   >
                     {v.name}
@@ -191,7 +184,7 @@ export function ProductShowcase({
               })}
             </div>
             {variant.note && (
-              <p aria-live="polite" className="mt-4 font-body text-sm font-light text-background/60">
+              <p aria-live="polite" className="mt-4 font-body text-sm font-normal text-background/70">
                 <span className="text-background/85">{variant.name}</span> — {variant.note}
               </p>
             )}
@@ -202,7 +195,7 @@ export function ProductShowcase({
           type="button"
           onClick={addToCart}
           aria-live="polite"
-          className="mt-8 flex min-h-16 items-center justify-center gap-3 bg-accent px-8 font-body text-micro font-semibold tracking-[0.18em] text-foreground uppercase transition-colors duration-300 hover:bg-gold-deep"
+          className="mt-8 flex min-h-16 items-center justify-center gap-3 bg-accent px-8 font-body text-micro font-semibold text-foreground transition-colors duration-300 hover:bg-gold-deep"
         >
           {added ? "Added to your bag ✓" : `Add ${variant.name} to bag — ${formatPrice(price)}`}
         </button>
@@ -211,13 +204,13 @@ export function ProductShowcase({
           <button
             type="button"
             onClick={openCart}
-            className="mt-3 inline-flex min-h-11 w-fit items-center gap-2 font-body text-micro font-medium tracking-luxe text-accent uppercase underline-offset-4 hover:underline"
+            className="mt-3 inline-flex min-h-11 w-fit items-center gap-2 font-body text-micro font-medium text-accent underline-offset-4 hover:underline"
           >
             View bag &amp; check out <span aria-hidden="true">&rarr;</span>
           </button>
         )}
 
-        <p className="mt-4 font-body text-micro font-light leading-relaxed text-background/50">
+        <p className="mt-4 font-body text-micro font-normal leading-relaxed text-background/70">
           Secure checkout by Stripe. Complimentary shipping across Canada.
         </p>
       </div>

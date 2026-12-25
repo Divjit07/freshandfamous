@@ -41,7 +41,7 @@ export function NewsletterForm() {
     return (
       <p
         role="status"
-        className="font-body text-sm leading-relaxed font-light text-secondary"
+        className="font-body text-sm leading-relaxed font-normal text-secondary"
       >
         <span className="text-gold-ink">Welcome to the house.</span> Look for the
         first dispatch from the 416.
@@ -69,12 +69,12 @@ export function NewsletterForm() {
             setEmail(e.target.value);
             if (status === "error") setStatus("idle");
           }}
-          className="min-w-0 flex-1 bg-transparent font-body text-base font-light text-ink placeholder:text-secondary/45 focus:outline-none disabled:opacity-50"
+          className="min-w-0 flex-1 bg-transparent font-body text-base font-normal text-ink placeholder:text-secondary/70 focus:outline-none disabled:opacity-50"
         />
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="shrink-0 font-body text-eyebrow font-semibold tracking-luxe text-gold-ink uppercase transition-opacity duration-300 hover:opacity-70 disabled:opacity-40"
+          className="shrink-0 font-body text-eyebrow font-semibold text-gold-ink transition-opacity duration-300 hover:opacity-70 disabled:opacity-40"
         >
           {status === "submitting" ? "Joining…" : "Join"}
         </button>

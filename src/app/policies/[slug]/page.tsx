@@ -69,14 +69,14 @@ export default async function PolicyPage({
 
   return (
     <div className="bg-foreground text-background">
-      <PageIntro eyebrow={policy.eyebrow} title={policy.title} />
+      <PageIntro title={policy.title} />
       <section className="border-t border-white/10">
-        <div className="mx-auto max-w-[88rem] px-8 py-24 md:px-16 md:py-32">
+        <div className="mx-auto max-w-[88rem] px-5 py-14 md:px-16 md:py-20">
           <div className="max-w-[62ch] space-y-6">
             {policy.body.map((p, i) => (
               <p
                 key={i}
-                className="font-body text-base leading-relaxed font-light text-background/65 md:text-lg"
+                className="font-body text-base leading-relaxed font-normal text-background/70 md:text-lg"
               >
                 {p}
               </p>

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Grain } from "@/components/site/grain";
 import { SaleBand } from "@/components/sale/sale-band";
 import { ProductCard } from "@/components/product/product-card";
 import { PRODUCT_PATHS } from "@/lib/catalog";
@@ -18,11 +16,10 @@ export const metadata: Metadata = {
 };
 
 /** One editorial photograph per category — the reason to browse, not another product. */
-const EDITORIAL: Record<ShopCategory, { image: string; alt: string; kicker: string; title: string; line: string; href: string; cta: string }> = {
+const EDITORIAL: Record<ShopCategory, { image: string; alt: string; title: string; line: string; href: string; cta: string }> = {
   fragrance: {
     image: "products/6es-unboxing",
     alt: "A hand lifting 6ES from its carton",
-    kicker: "Ready to gift",
     title: "Arrives in its carton.",
     line: "416 foil-stamped on the spine. Toronto, in your hands.",
     href: PRODUCT_PATHS["6es"],
@@ -31,7 +28,6 @@ const EDITORIAL: Record<ShopCategory, { image: string; alt: string; kicker: stri
   "air-body": {
     image: "mr-fresh/retail-mood-garden",
     alt: "Mr Fresh mist scents among garden props",
-    kicker: "Eight moods",
     title: "From Ocean Fresh to Baby Powder.",
     line: "Dressed each morning, carried all day.",
     href: PRODUCT_PATHS["retail-can"],
@@ -40,7 +36,6 @@ const EDITORIAL: Record<ShopCategory, { image: string; alt: string; kicker: stri
   car: {
     image: "mr-fresh/black-ice-cabin",
     alt: "Mr Fresh Black Ice hanging in a car cabin",
-    kicker: "Black Ice",
     title: "Rides shotgun.",
     line: "Cool, clean and made for the night drive.",
     href: PRODUCT_PATHS["car-hang"],
@@ -49,7 +44,6 @@ const EDITORIAL: Record<ShopCategory, { image: string; alt: string; kicker: stri
 };
 
 export default function ShopPage() {
-  const unboxSrc = findAsset("products/6es-unboxing");
   const pairSrc = findAsset("products/6es");
   const shelf = findAsset("mr-fresh/retail-shelf-mix");
 
@@ -64,7 +58,6 @@ export default function ShopPage() {
               alt="6ES For Her and For Him, floating"
               fill
               priority
-              quality={90}
               sizes="58vw"
               className="object-cover [object-position:55%_45%]"
             />
@@ -72,17 +65,11 @@ export default function ShopPage() {
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-foreground to-transparent" />
           </div>
         )}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_70%_at_15%_0%,rgba(212,164,58,0.12),transparent_70%)]"
-        />
-        <Grain />
-        <div className="relative mx-auto max-w-[88rem] px-6 pt-32 pb-12 sm:px-10 md:pt-40 lg:px-16 lg:pb-20">
-          <p className="font-body text-micro font-semibold tracking-[0.24em] text-accent uppercase">The house</p>
+        <div className="relative mx-auto max-w-[88rem] px-6 pt-28 pb-12 sm:px-10 md:pt-32 lg:px-16 lg:pb-16">
           <h1 className="mt-3 max-w-[16ch] font-display text-[clamp(2.8rem,7vw,5.5rem)] leading-[0.92] font-normal tracking-[-0.025em]">
-            Everything Fresh &amp; <span className="text-accent italic">Famous</span> makes.
+            Everything Fresh &amp; Famous makes.
           </h1>
-          <p className="mt-5 max-w-[52ch] font-body text-base leading-relaxed font-light text-background/75 md:text-lg">
+          <p className="mt-5 max-w-[52ch] font-body text-base leading-relaxed font-normal text-background/75 md:text-lg">
             Extrait de parfum for the night, mists for the room and the skin, and hangs for the drive.
             Free shipping across Canada.
           </p>
@@ -99,25 +86,16 @@ export default function ShopPage() {
             <li key={c.id} className="shrink-0">
               <a
                 href={`#${c.id}`}
-                className="flex min-h-12 items-center px-3 font-body text-micro font-medium tracking-[0.16em] text-background/85 uppercase transition-colors hover:text-accent"
+                className="flex min-h-12 items-center px-3 font-body text-micro font-medium text-background/85 transition-colors hover:text-accent"
               >
                 {c.name}
               </a>
             </li>
           ))}
-          <li className="shrink-0">
-            <Link
-              href="/6es"
-              className="flex min-h-12 items-center gap-2 px-3 font-body text-micro font-semibold tracking-[0.16em] text-accent uppercase"
-            >
-              <span aria-hidden="true" className="h-1.5 w-1.5 bg-accent" />
-              Black Friday
-            </Link>
-          </li>
         </ul>
       </nav>
 
-      <SaleBand imageSrc={unboxSrc} imageAlt="A hand lifting 6ES from its carton" className="border-t-0" />
+      <SaleBand imageSrc={findAsset("hero/christmas-6es")} imageAlt="6ES For Him beside frosted fir and gold baubles" className="border-t-0" />
 
       {SHOP_CATEGORIES.map((c) => {
         const entries = resolvedEntries(c.id);
@@ -130,7 +108,7 @@ export default function ShopPage() {
                 <h2 id={`${c.id}-title`} className="font-display text-[clamp(2.2rem,5vw,3.5rem)] leading-none font-normal tracking-[-0.02em]">
                   {c.name}
                 </h2>
-                <p className="max-w-[44ch] font-body text-sm font-light text-background/70 md:text-right md:text-base">{c.line}</p>
+                <p className="max-w-[44ch] font-body text-sm font-normal text-background/70 md:text-right md:text-base">{c.line}</p>
               </div>
 
               <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -151,12 +129,10 @@ export default function ShopPage() {
                       />
                       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/55 to-transparent" />
                       <div className="relative">
-                        <p className="font-body text-micro font-semibold tracking-[0.2em] text-accent uppercase">{ed.kicker}</p>
                         <p className="mt-2 font-display text-[2rem] leading-[1.02]">{ed.title}</p>
-                        <p className="mt-2 font-body text-sm font-light text-background/80">{ed.line}</p>
-                        <span className="mt-5 inline-flex items-center gap-2 font-body text-micro font-semibold tracking-[0.14em] text-accent uppercase">
+                        <p className="mt-2 font-body text-sm font-normal text-background/80">{ed.line}</p>
+                        <span className="mt-5 inline-flex items-center gap-2 font-body text-micro font-semibold text-accent">
                           {ed.cta}
-                          <ArrowRight aria-hidden="true" size={14} strokeWidth={1.5} className="transition-transform group-hover:translate-x-0.5" />
                         </span>
                       </div>
                     </Link>
@@ -176,18 +152,17 @@ export default function ShopPage() {
               <Image src={shelf} alt="Mr Fresh Air & Body Mist on a Walmart shelf" fill sizes="(max-width: 768px) 92vw, 44vw" className="object-cover" />
             </div>
             <div>
-              <p className="font-body text-micro font-semibold tracking-[0.24em] text-accent uppercase">Mr Fresh · Retail</p>
               <h2 id="walmart-title" className="mt-3 max-w-[16ch] font-display text-[clamp(2.2rem,5vw,3.5rem)] leading-[0.98] font-normal">
                 On Walmart shelves across the United States.
               </h2>
-              <p className="mt-5 max-w-[46ch] font-body text-base leading-relaxed font-light text-background/75">
+              <p className="mt-5 max-w-[46ch] font-body text-base leading-relaxed font-normal text-background/75">
                 The everyday side of Fresh &amp; Famous. Buy it here and we ship to Canada and the US, or pick it up off the shelf.
               </p>
               <Link
                 href={PRODUCT_PATHS["retail-can"]}
-                className="mt-7 inline-flex min-h-12 items-center gap-2 border border-accent px-6 font-body text-micro font-semibold tracking-[0.14em] text-accent uppercase transition-colors hover:bg-accent hover:text-foreground"
+                className="mt-7 inline-flex min-h-12 items-center gap-2 border border-accent px-6 font-body text-micro font-semibold text-accent transition-colors hover:bg-accent hover:text-foreground"
               >
-                Shop the mist <ArrowRight aria-hidden="true" size={14} strokeWidth={1.5} />
+                Shop the mist
               </Link>
             </div>
           </div>

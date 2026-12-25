@@ -1,100 +1,33 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Reveal } from "@/components/ui/reveal";
 import { findAsset } from "@/lib/assets";
 
-/** Homepage handoff into the Mr Fresh register — cabin + mist lineup. */
+/** Homepage handoff into the Mr Fresh register. */
 export function MrFreshBand() {
   const cabin = findAsset("mr-fresh/black-ice-cabin");
-  const mistLineup = findAsset("mr-fresh/retail-lineup-8");
-  const caribbean = findAsset("mr-fresh/caribbean/lineup");
-  const logo = findAsset("mr-fresh/logo");
-  const secondary = mistLineup ?? caribbean;
 
   return (
-    <section className="relative overflow-hidden bg-foreground text-background">
-      <div className="mx-auto max-w-[88rem] px-8 py-24 md:px-16 md:py-32">
-        <Reveal className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div>
-            <div className="flex items-center gap-4">
-              <span className="h-px w-12 rule-gold" />
-              <span className="font-body text-eyebrow font-medium tracking-luxe text-accent uppercase">
-                Also from the house
-              </span>
-            </div>
-            <h2 className="mt-6 max-w-[16ch] font-display text-[clamp(2.25rem,6vw,4.25rem)] leading-[0.98] font-normal tracking-[-0.02em]">
-              Mr Fresh for the{" "}
-              <span className="text-accent italic">ride.</span>
-            </h2>
-            <div className="mt-6 inline-flex items-center gap-3 border border-accent/45 bg-accent/[0.07] px-4 py-2.5">
-              <span aria-hidden="true" className="h-1.5 w-1.5 bg-accent" />
-              <span className="font-body text-eyebrow font-semibold tracking-luxe text-accent uppercase">
-                Now at Walmart · United States
-              </span>
-            </div>
-          </div>
-          {logo && (
-            <div className="relative h-20 w-20 overflow-hidden rounded-full border border-white/10 md:h-24 md:w-24">
-              <Image
-                src={logo}
-                alt="Mr Fresh"
-                fill
-                sizes="96px"
-                className="object-cover"
-                quality={100}
-              />
-            </div>
-          )}
-        </Reveal>
-
-        <Reveal className="mt-12 grid gap-px overflow-hidden border border-white/10 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="relative aspect-[16/10] min-h-[18rem] lg:aspect-auto lg:min-h-[28rem]">
-            {cabin && (
-              <Image
-                src={cabin}
-                alt="Mr Fresh Black Ice in a modern cabin"
-                fill
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                className="object-cover"
-                quality={100}
-              />
-            )}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-            <p className="absolute bottom-6 left-6 max-w-[22ch] font-display text-2xl leading-tight md:bottom-8 md:left-8 md:text-3xl">
-              Black Ice. Keep it fresh.™
-            </p>
-          </div>
-          <div className="relative aspect-[4/5] lg:aspect-auto">
-            {secondary && (
-              <Image
-                src={secondary}
-                alt={
-                  mistLineup
-                    ? "Mr Fresh magnesium mist — eight scents"
-                    : "Caribbean island hanging fresheners"
-                }
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-center"
-                quality={100}
-              />
-            )}
-          </div>
-        </Reveal>
-
-        <Reveal className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-[44ch] font-body text-sm leading-relaxed font-light text-background/55">
-            Car air fresheners for the daily drive and a magnesium Air &amp; Body
-            Mist on Walmart shelves across the US — plus Caribbean limited
-            islands. The everyday side of Fresh &amp; Famous.
-          </p>
-          <Link
-            href="/shop#mr-fresh"
-            className="inline-flex items-center justify-center border border-accent px-7 py-3.5 font-body text-eyebrow font-medium tracking-luxe text-accent uppercase transition-colors duration-500 hover:bg-accent hover:text-foreground"
-          >
-            Shop Mr Fresh
-          </Link>
-        </Reveal>
+    <section aria-labelledby="mr-fresh-title" className="relative isolate bg-foreground text-background">
+      {cabin && (
+        <div className="relative aspect-[4/3] overflow-hidden md:absolute md:inset-0 md:-z-10 md:aspect-auto">
+          <Image src={cabin} alt="Mr Fresh Black Ice hanging in a car cabin" fill sizes="100vw" className="scale-[1.02] object-cover" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-foreground to-transparent md:bg-gradient-to-r md:from-foreground md:via-foreground/70" />
+        </div>
+      )}
+      <div className="mx-auto max-w-[88rem] px-5 pt-6 pb-14 md:flex md:min-h-[36rem] md:flex-col md:justify-center md:px-16 md:py-20">
+        <h2 id="mr-fresh-title" className="max-w-[12ch] font-display text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[0.98] tracking-[-0.02em]">
+          Mr Fresh for the ride.
+        </h2>
+        <p className="mt-5 max-w-[44ch] font-body text-base leading-relaxed text-background/80">
+          Car air fresheners for the daily drive and a magnesium Air &amp; Body Mist, now on Walmart shelves across the
+          United States.
+        </p>
+        <Link
+          href="/shop#car"
+          className="mt-7 inline-flex min-h-12 w-fit items-center border border-accent px-6 font-body text-micro font-semibold text-accent transition-colors hover:bg-accent hover:text-foreground"
+        >
+          Shop Mr Fresh
+        </Link>
       </div>
     </section>
   );

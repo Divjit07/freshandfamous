@@ -31,7 +31,7 @@ export function SegmentedCountdown({ className, compact = false }: { className?:
             <span className={cn("font-display leading-none tabular-nums", compact ? "text-2xl" : "text-3xl")}>
               {v === null ? "––" : String(v).padStart(2, "0")}
             </span>
-            <span className="mt-1.5 font-body text-[0.625rem] font-medium tracking-[0.2em] text-background/65 uppercase">{label}</span>
+            <span className="mt-1.5 font-body text-[0.625rem] font-medium text-background/70">{label}</span>
           </div>
         ))}
       </div>

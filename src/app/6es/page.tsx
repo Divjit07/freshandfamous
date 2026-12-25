@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Grain } from "@/components/site/grain";
-import { Reveal } from "@/components/ui/reveal";
 import { SixEsShowcase } from "@/components/product/six-es-showcase";
 import { findAsset } from "@/lib/assets";
 import { ProductJsonLd } from "@/components/seo/product-json-ld";
@@ -68,12 +66,7 @@ export default function SixEsPage() {
       />
       {/* Product — variant-linked visual + buy controls */}
       <section className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_40%_55%_at_28%_45%,rgba(212,164,58,0.14),transparent_68%)]"
-        />
-        <Grain />
-        <div className="relative mx-auto max-w-[88rem] px-8 pt-36 pb-24 md:px-16 md:pt-44 md:pb-32">
+        <div className="relative mx-auto max-w-[88rem] px-5 pt-24 pb-14 md:px-16 md:pt-28 md:pb-20">
           <SixEsShowcase images={images} />
         </div>
       </section>
@@ -81,22 +74,14 @@ export default function SixEsPage() {
       {/* Editorial gallery — floating duo, unboxing, atomizer detail */}
       {gallery.length > 0 && (
         <section className="border-t border-white/10">
-          <div className="mx-auto max-w-[88rem] px-8 py-24 md:px-16 md:py-32">
-            <Reveal>
-              <div className="flex items-center gap-4">
-                <span className="h-px w-12 rule-gold" />
-                <span className="font-body text-eyebrow font-medium tracking-luxe text-accent uppercase">
-                  The Object
-                </span>
-              </div>
+          <div className="mx-auto max-w-[88rem] px-5 py-14 md:px-16 md:py-20">
+            <div>
               <h2 className="mt-6 max-w-[18ch] text-balance font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.02] font-normal">
-                Photographed like it costs more — because it should.
+                Photographed like it costs more, because it should.
               </h2>
-            </Reveal>
+            </div>
 
-            <Reveal
-              stagger
-              as="ul"
+            <ul
               className="mt-14 grid gap-4 md:grid-cols-2 md:gap-5"
             >
               {gallery.map((g) => (
@@ -109,7 +94,6 @@ export default function SixEsPage() {
                       src={g.src!}
                       alt={g.alt}
                       fill
-                      quality={95}
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover transition-transform duration-700 ease-[var(--ease-quiet)] group-hover:scale-[1.03]"
                     />
@@ -121,13 +105,13 @@ export default function SixEsPage() {
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-foreground/55 via-transparent to-transparent"
                     />
-                    <span className="absolute bottom-5 left-5 font-body text-micro font-medium tracking-luxe text-background/80 uppercase">
+                    <span className="absolute bottom-5 left-5 font-body text-micro font-medium text-background/80">
                       {g.caption}
                     </span>
                   </div>
                 </li>
               ))}
-            </Reveal>
+            </ul>
           </div>
         </section>
       )}

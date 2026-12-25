@@ -8,7 +8,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CONCIERGE = "concierge@freshandfamous.com";
 
 const fieldClass =
-  "w-full border-b border-white/20 bg-transparent py-3 font-body text-base font-light text-background placeholder:text-background/60 transition-colors duration-300 focus:border-accent focus:outline-none";
+  "w-full border-b border-white/20 bg-transparent py-3 font-body text-base font-light text-background placeholder:text-background/70 transition-colors duration-300 focus:border-accent focus:outline-none";
 
 export function ContactForm() {
   const [values, setValues] = useState({ name: "", email: "", message: "" });
@@ -58,7 +58,7 @@ export function ContactForm() {
         <p className="font-display text-2xl text-background">
           Thank you, {values.name.split(" ")[0] || "friend"}.
         </p>
-        <p className="mt-3 font-body text-sm leading-relaxed font-light text-background/60">
+        <p className="mt-3 font-body text-sm leading-relaxed font-normal text-background/70">
           The house reads every note. Expect a reply within two business days.
         </p>
       </div>
@@ -70,7 +70,7 @@ export function ContactForm() {
       <div className="flex flex-col gap-2">
         <label
           htmlFor="c-name"
-          className="font-body text-eyebrow font-medium tracking-luxe text-accent uppercase"
+          className="font-body text-eyebrow font-medium text-accent"
         >
           Name
         </label>
@@ -87,7 +87,7 @@ export function ContactForm() {
       <div className="flex flex-col gap-2">
         <label
           htmlFor="c-email"
-          className="font-body text-eyebrow font-medium tracking-luxe text-accent uppercase"
+          className="font-body text-eyebrow font-medium text-accent"
         >
           Email
         </label>
@@ -106,7 +106,7 @@ export function ContactForm() {
       <div className="flex flex-col gap-2">
         <label
           htmlFor="c-message"
-          className="font-body text-eyebrow font-medium tracking-luxe text-accent uppercase"
+          className="font-body text-eyebrow font-medium text-accent"
         >
           Message
         </label>
@@ -128,7 +128,7 @@ export function ContactForm() {
               href={`mailto:${CONCIERGE}?subject=${encodeURIComponent(
                 `Enquiry from ${values.name}`,
               )}&body=${encodeURIComponent(values.message)}`}
-              className="w-fit border-b border-accent/40 pb-1 font-body text-micro font-medium tracking-luxe text-accent uppercase transition-colors duration-300 hover:border-accent"
+              className="w-fit border-b border-accent/40 pb-1 font-body text-micro font-medium text-accent transition-colors duration-300 hover:border-accent"
             >
               {`Email ${CONCIERGE} →`}
             </a>
@@ -139,7 +139,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="group relative flex w-fit items-center gap-3 overflow-hidden border border-accent px-8 py-4 font-body text-micro font-semibold tracking-luxe text-accent uppercase transition-colors duration-500 ease-[var(--ease-quiet)] hover:text-foreground focus-visible:text-foreground disabled:opacity-50"
+        className="group relative flex w-fit items-center gap-3 overflow-hidden border border-accent px-8 py-4 font-body text-micro font-semibold text-accent transition-colors duration-500 ease-[var(--ease-quiet)] hover:text-foreground focus-visible:text-foreground disabled:opacity-50"
       >
         <span
           aria-hidden="true"

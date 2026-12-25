@@ -76,13 +76,7 @@ export function CartView({ thumbs }: { thumbs: Record<string, string | null> }) 
   if (items.length === 0) return <EmptyCart saleLive={saleLive} />;
 
   return (
-    <div className="mx-auto max-w-[88rem] px-8 pt-36 pb-28 md:px-16 md:pt-44 md:pb-36">
-      <div className="flex items-center gap-4">
-        <span className="h-px w-12 rule-gold" />
-        <span className="font-body text-eyebrow font-medium tracking-luxe text-accent uppercase">
-          Your Cart
-        </span>
-      </div>
+    <div className="mx-auto max-w-[88rem] px-5 pt-36 pb-28 md:px-16 md:pt-44 md:pb-36">
       <h1 className="mt-6 font-display text-[clamp(2.5rem,6vw,4rem)] leading-none font-normal tracking-[-0.02em]">
         The bag.
       </h1>
@@ -113,7 +107,7 @@ export function CartView({ thumbs }: { thumbs: Record<string, string | null> }) 
                       className="object-cover"
                     />
                   ) : (
-                    <span className="font-display text-lg font-light tracking-[0.1em] text-background/25">
+                    <span className="font-display text-lg font-light text-background/25">
                       {wordmark}
                     </span>
                   )}
@@ -127,18 +121,18 @@ export function CartView({ thumbs }: { thumbs: Record<string, string | null> }) 
                           {i.name}
                         </Link>
                       </h2>
-                      <p className="mt-1 font-body text-micro font-light tracking-luxe text-background/50 uppercase">
+                      <p className="mt-1 font-body text-micro font-normal text-background/70">
                         {i.variant} · {i.unit}
                       </p>
                       {i.pricing?.onSale && (
-                        <p className="mt-2 font-body text-micro font-medium tracking-luxe text-accent uppercase">
+                        <p className="mt-2 font-body text-micro font-medium text-accent">
                           {SALE.name} price
                         </p>
                       )}
                     </div>
                     <div className="flex shrink-0 flex-col items-end gap-1">
                       {i.lineSaving > 0 && i.pricing?.was !== undefined && (
-                        <s className="font-body text-sm font-light text-background/60 tabular-nums decoration-background/40">
+                        <s className="font-body text-sm font-normal text-background/70 tabular-nums decoration-background/40">
                           <span className="sr-only">Regular price </span>
                           {formatMoney(i.pricing.was * i.qty)}
                         </s>
@@ -175,7 +169,7 @@ export function CartView({ thumbs }: { thumbs: Record<string, string | null> }) 
                     <button
                       type="button"
                       onClick={() => remove(i.id)}
-                      className="min-h-11 px-1 font-body text-eyebrow font-medium tracking-luxe text-background/60 uppercase transition-colors duration-300 hover:text-accent"
+                      className="min-h-11 px-1 font-body text-eyebrow font-medium text-background/70 transition-colors duration-300 hover:text-accent"
                     >
                       Remove<span className="sr-only"> {i.name}, {i.variant}</span>
                     </button>
@@ -189,21 +183,21 @@ export function CartView({ thumbs }: { thumbs: Record<string, string | null> }) 
         {/* Summary */}
         <aside className="lg:pt-2">
           <div className="border border-white/10 p-8">
-            <h2 className="font-body text-eyebrow font-semibold tracking-luxe text-accent uppercase">
+            <h2 className="font-body text-eyebrow font-semibold text-accent">
               Summary
             </h2>
             <dl className="mt-6 flex flex-col gap-4">
               <div className="flex items-baseline justify-between">
-                <dt className="font-body text-sm font-light text-background/60">
+                <dt className="font-body text-sm font-normal text-background/70">
                   Subtotal
                 </dt>
                 <dd className="font-body text-base text-background tabular-nums">
-                  {formatMoney(subtotal)}
+                  {formatMoney(subtotal + savings)}
                 </dd>
               </div>
               {savings > 0 && (
                 <div className="flex items-baseline justify-between">
-                  <dt className="font-body text-sm font-light text-accent">
+                  <dt className="font-body text-sm font-normal text-accent">
                     {SALE.name} savings
                   </dt>
                   <dd className="font-body text-base text-accent tabular-nums">
@@ -212,10 +206,10 @@ export function CartView({ thumbs }: { thumbs: Record<string, string | null> }) 
                 </div>
               )}
               <div className="flex items-baseline justify-between">
-                <dt className="font-body text-sm font-light text-background/60">
+                <dt className="font-body text-sm font-normal text-background/70">
                   Shipping
                 </dt>
-                <dd className="font-body text-micro font-light tracking-luxe text-background/60 uppercase">
+                <dd className="font-body text-micro font-normal text-background/70">
                   Complimentary
                 </dd>
               </div>
@@ -227,7 +221,7 @@ export function CartView({ thumbs }: { thumbs: Record<string, string | null> }) 
                 {formatMoney(subtotal)}
               </span>
             </div>
-            <p className="mt-2 text-right font-body text-micro font-light text-background/60">
+            <p className="mt-2 text-right font-body text-micro font-normal text-background/70">
               CAD · Taxes, where applicable, are shown at checkout.
             </p>
 
@@ -236,7 +230,7 @@ export function CartView({ thumbs }: { thumbs: Record<string, string | null> }) 
               onClick={checkout}
               disabled={busy}
               aria-busy={busy}
-              className="group relative mt-8 flex w-full items-center justify-center gap-3 overflow-hidden border border-accent px-8 py-5 font-body text-micro font-semibold tracking-luxe text-accent uppercase transition-colors duration-500 ease-[var(--ease-quiet)] hover:text-foreground focus-visible:text-foreground disabled:cursor-progress disabled:opacity-60"
+              className="group relative mt-8 flex w-full items-center justify-center gap-3 overflow-hidden border border-accent px-8 py-5 font-body text-micro font-semibold text-accent transition-colors duration-500 ease-[var(--ease-quiet)] hover:text-foreground focus-visible:text-foreground disabled:cursor-progress disabled:opacity-60"
             >
               <span
                 aria-hidden="true"
@@ -253,11 +247,11 @@ export function CartView({ thumbs }: { thumbs: Record<string, string | null> }) 
               </p>
             )}
 
-            <p className="mt-5 font-body text-micro font-light leading-relaxed text-background/50">
+            <p className="mt-5 font-body text-micro font-normal leading-relaxed text-background/70">
               Secure payment by Stripe. Shipping across Canada and the US.
             </p>
             {savings > 0 && (
-              <p className="mt-3 font-body text-micro font-light tracking-luxe text-background/50 uppercase">
+              <p className="mt-3 font-body text-micro font-normal text-background/70">
                 <span className="text-accent">{SALE.name}</span> &middot;{" "}
                 <SaleCountdown />
               </p>
@@ -266,7 +260,7 @@ export function CartView({ thumbs }: { thumbs: Record<string, string | null> }) 
 
           <Link
             href="/shop"
-            className="mt-6 inline-flex min-h-11 items-center font-body text-micro font-medium tracking-luxe text-background/60 uppercase transition-colors duration-300 hover:text-accent"
+            className="mt-6 inline-flex min-h-11 items-center font-body text-micro font-medium text-background/70 transition-colors duration-300 hover:text-accent"
           >
             ← Continue shopping
           </Link>
@@ -305,14 +299,14 @@ function EmptyCart({ saleLive }: { saleLive: boolean }) {
   return (
     <div className="relative flex min-h-[70svh] items-center justify-center px-8 pt-24 text-center">
       <div className="flex flex-col items-center">
-        <span className="font-display text-6xl font-light tracking-[0.15em] text-background/15">
+        <span className="font-display text-6xl font-light text-background/15">
           6ES
         </span>
         <div className="mt-8 h-px w-16 rule-gold" />
         <h1 className="mt-8 font-display text-[clamp(2rem,5vw,3.25rem)] leading-tight font-normal">
           Your cart is quiet.
         </h1>
-        <p className="mt-5 max-w-[40ch] font-body text-base leading-relaxed font-light text-background/60">
+        <p className="mt-5 max-w-[40ch] font-body text-base leading-relaxed font-normal text-background/70">
           {sixEs?.onSale
             ? `Nothing here yet. For ${SALE.name}, the signature is ${formatPrice(sixEs.price)} — start there, or browse the house.`
             : "Nothing here yet. Start with the signature, or browse the house."}
@@ -321,7 +315,7 @@ function EmptyCart({ saleLive }: { saleLive: boolean }) {
           <Link
             href="/6es"
             className={cn(
-              "group relative inline-flex items-center justify-center gap-3 overflow-hidden border border-accent px-8 py-4 font-body text-micro font-semibold tracking-luxe text-accent uppercase transition-colors duration-500 ease-[var(--ease-quiet)] hover:text-foreground focus-visible:text-foreground",
+              "group relative inline-flex items-center justify-center gap-3 overflow-hidden border border-accent px-8 py-4 font-body text-micro font-semibold text-accent transition-colors duration-500 ease-[var(--ease-quiet)] hover:text-foreground focus-visible:text-foreground",
             )}
           >
             <span
@@ -334,7 +328,7 @@ function EmptyCart({ saleLive }: { saleLive: boolean }) {
           </Link>
           <Link
             href="/shop"
-            className="inline-flex items-center justify-center border-b border-white/20 px-2 py-4 font-body text-micro font-medium tracking-luxe text-background/70 uppercase transition-colors duration-300 hover:border-accent hover:text-accent"
+            className="inline-flex items-center justify-center border-b border-white/20 px-2 py-4 font-body text-micro font-medium text-background/70 transition-colors duration-300 hover:border-accent hover:text-accent"
           >
             Browse the house
           </Link>

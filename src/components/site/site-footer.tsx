@@ -13,10 +13,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[90rem] px-5 py-16 md:px-10 md:py-24">
         <div className="flex flex-col gap-14 md:flex-row md:justify-between md:gap-8">
           <div className="max-w-sm">
-            <p className="font-body text-[0.625rem] font-medium tracking-wordmark text-background uppercase md:text-[0.6875rem]">
-              Fresh and Famous
-            </p>
-            <p className="mt-6 font-display text-2xl leading-tight text-background/70 md:text-3xl">
+            <p className="font-display text-2xl leading-tight text-background/70 md:text-3xl">
               Born in Toronto.
               <br />
               Built for the world.
@@ -25,10 +22,10 @@ export function SiteFooter() {
 
           <div className="flex flex-col gap-12 sm:flex-row sm:gap-20">
             <address className="not-italic">
-              <h2 className="font-body text-eyebrow font-medium tracking-luxe text-accent uppercase">
+              <h2 className="font-body text-eyebrow font-medium text-accent">
                 Studio
               </h2>
-              <p className="mt-5 font-body text-sm leading-relaxed font-light text-background/60">
+              <p className="mt-5 font-body text-sm leading-relaxed font-normal text-background/70">
                 Hudson&rsquo;s Bay Centre
                 <br />
                 2 Bloor Street East, Suite 3500
@@ -38,7 +35,7 @@ export function SiteFooter() {
             </address>
 
             <nav aria-label="Policies">
-              <h2 className="font-body text-eyebrow font-medium tracking-luxe text-accent uppercase">
+              <h2 className="font-body text-eyebrow font-medium text-accent">
                 Information
               </h2>
               <ul className="mt-5 flex flex-col gap-3">
@@ -46,7 +43,7 @@ export function SiteFooter() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="font-body text-sm font-light text-background/60 transition-colors duration-300 hover:text-background"
+                      className="font-body text-sm font-normal text-background/70 transition-colors duration-300 hover:text-background"
                     >
                       {item.label}
                     </Link>
@@ -57,14 +54,14 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-16 h-px w-full rule-gold opacity-40 md:mt-24" />
+        <div className="mt-10 h-px w-full rule-gold opacity-40 md:mt-12" />
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-body text-micro font-light text-background/60 uppercase">
+          <p className="font-body text-micro font-normal text-background/70">
             {`© ${new Date().getFullYear()} Fresh & Famous Inc.`}
           </p>
-          <p className="font-body text-micro font-light text-background/60 uppercase">
-            Toronto &middot; The 416
+          <p className="font-body text-micro font-normal text-background/70">
+            Toronto, the 416
           </p>
         </div>
       </div>

@@ -44,7 +44,7 @@ export function OrderConfirmed({ order }: { order: OrderSummary }) {
     return (
       <div className="relative flex min-h-[80svh] items-center justify-center px-8 pt-24 text-center">
         <div className="flex flex-col items-center">
-          <span className="font-body text-eyebrow font-semibold tracking-luxe text-accent uppercase">
+          <span className="font-body text-eyebrow font-semibold text-accent">
             {order.status === "pending" ? "Payment pending" : "Checkout"}
           </span>
           <div className="mt-6 h-px w-16 rule-gold" />
@@ -53,14 +53,14 @@ export function OrderConfirmed({ order }: { order: OrderSummary }) {
               ? "Your payment is still processing."
               : "We couldn't find that order."}
           </h1>
-          <p className="mt-6 max-w-[44ch] font-body text-base leading-relaxed font-light text-background/60">
+          <p className="mt-6 max-w-[44ch] font-body text-base leading-relaxed font-normal text-background/70">
             {order.status === "pending"
               ? "Stripe will email your receipt as soon as it clears. Your bag is saved in the meantime."
               : "If you completed a payment, your receipt is on its way by email. Your bag is still saved."}
           </p>
           <Link
             href="/cart"
-            className="mt-10 inline-flex items-center border-b border-white/20 px-2 py-3 font-body text-micro font-medium tracking-luxe text-background/70 uppercase transition-colors duration-300 hover:border-accent hover:text-accent"
+            className="mt-10 inline-flex items-center border-b border-white/20 px-2 py-3 font-body text-micro font-medium text-background/70 transition-colors duration-300 hover:border-accent hover:text-accent"
           >
             Return to your bag
           </Link>
@@ -72,14 +72,14 @@ export function OrderConfirmed({ order }: { order: OrderSummary }) {
   return (
     <div className="relative flex min-h-[80svh] items-center justify-center px-8 pt-24 text-center">
       <div className="flex flex-col items-center">
-        <span className="font-body text-eyebrow font-semibold tracking-luxe text-accent uppercase">
+        <span className="font-body text-eyebrow font-semibold text-accent">
           Order confirmed
         </span>
         <div className="mt-6 h-px w-16 rule-gold" />
         <h1 className="mt-8 max-w-[16ch] text-balance font-display text-[clamp(2.25rem,6vw,4rem)] leading-[1.02] font-normal">
           Thank you. The house is on its way.
         </h1>
-        <p className="mt-6 max-w-[42ch] font-body text-base leading-relaxed font-light text-background/60">
+        <p className="mt-6 max-w-[42ch] font-body text-base leading-relaxed font-normal text-background/70">
           {order.email ? (
             <>
               A receipt is headed to{" "}
@@ -94,7 +94,7 @@ export function OrderConfirmed({ order }: { order: OrderSummary }) {
 
         {order.total && (
           <dl className="mt-10 flex flex-col gap-1.5 border border-white/10 px-8 py-5">
-            <dt className="font-body text-eyebrow font-medium tracking-luxe text-accent uppercase">
+            <dt className="font-body text-eyebrow font-medium text-accent">
               Paid
             </dt>
             <dd className="font-display text-2xl text-background tabular-nums">
@@ -105,7 +105,7 @@ export function OrderConfirmed({ order }: { order: OrderSummary }) {
 
         <Link
           href="/"
-          className="mt-10 inline-flex items-center border-b border-white/20 px-2 py-3 font-body text-micro font-medium tracking-luxe text-background/70 uppercase transition-colors duration-300 hover:border-accent hover:text-accent"
+          className="mt-10 inline-flex items-center border-b border-white/20 px-2 py-3 font-body text-micro font-medium text-background/70 transition-colors duration-300 hover:border-accent hover:text-accent"
         >
           Back to Fresh &amp; Famous
         </Link>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Stripe from "stripe";
-import { Grain } from "@/components/site/grain";
 import { OrderConfirmed, type OrderSummary } from "@/components/cart/order-confirmed";
 
 export const metadata: Metadata = {
@@ -76,11 +75,6 @@ export default async function CheckoutSuccessPage({
 
   return (
     <div className="relative overflow-hidden bg-foreground text-background">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_45%_50%_at_50%_35%,rgba(212,164,58,0.112),transparent_70%)]"
-      />
-      <Grain />
       <div className="relative">
         <OrderConfirmed order={order} />
       </div>

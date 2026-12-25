@@ -28,7 +28,7 @@ export function PriceTag({
       {was !== undefined && (
         <s
           className={cn(
-            "font-body font-light text-background/60 decoration-background/60",
+            "font-body font-normal text-background/70 decoration-background/60",
             size === "lg" ? "text-lg" : "text-sm",
           )}
         >
@@ -66,7 +66,7 @@ export function SaleCountdown({
   if (now === null) {
     return (
       <span className={className}>
-        {compact ? "Ends Mon" : `Ends ${SALE.endsLabel}`}
+        {compact ? "Ends Dec 31" : `Ends ${SALE.endsLabel}`}
       </span>
     );
   }
@@ -106,7 +106,7 @@ export function SaleMark({
   return (
     <span
       className={cn(
-        "border border-accent/50 bg-foreground/75 px-2 py-1 font-body text-micro font-medium tracking-luxe text-accent uppercase backdrop-blur-sm",
+        "border border-accent/50 bg-foreground/75 px-2 py-1 font-body text-micro font-medium text-accent backdrop-blur-sm",
         className,
       )}
     >

@@ -8,7 +8,10 @@ const nextConfig: NextConfig = {
     // shortcut: images not loaded via findAsset (hardcoded /celebrity/* paths)
     // stay cached up to 31 days, so rename the file to replace one.
     minimumCacheTTL: 2678400, // 31 days
-    qualities: [75, 95, 100],
+    qualities: [75],
+    // Few widths on purpose: every extra one is another billed transformation.
+    deviceSizes: [640, 1080, 1920],
+    imageSizes: [128, 384],
     localPatterns: [
       {
         pathname: "/**",

@@ -381,7 +381,7 @@ function SceneCopy({
   );
 }
 
-/** Black Friday plate for Act 01 — the struck price, the new one, the clock. */
+/** Sale plate for Act 01 — the struck price, the new one, the clock. */
 function HeroSaleNote() {
   const sixEs = usePricing("6es");
   if (!sixEs?.onSale) return null;

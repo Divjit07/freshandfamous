@@ -46,7 +46,7 @@ export function ProductImage({
           aria-hidden="true"
           className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-white/[0.05] to-transparent backdrop-blur-[2px]"
         >
-          <span className="font-display text-5xl font-light tracking-[0.15em] text-background/20">
+          <span className="font-display text-5xl font-light text-background/20">
             {monogram}
           </span>
         </div>

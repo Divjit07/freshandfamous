@@ -77,7 +77,7 @@ export function CartDrawer() {
           <h2 id="bag-title" className="font-display text-2xl leading-none">
             Your bag
             {hydrated && count > 0 && (
-              <span className="ml-3 font-body text-micro font-medium tracking-luxe text-background/60 tabular-nums">
+              <span className="ml-3 font-body text-micro font-medium text-background/70 tabular-nums">
                 {count} {count === 1 ? "item" : "items"}
               </span>
             )}
@@ -94,7 +94,7 @@ export function CartDrawer() {
         </header>
 
         {savings > 0 && (
-          <p className="flex items-center justify-between gap-4 border-b border-accent/25 bg-accent/[0.08] px-6 py-3 font-body text-micro font-medium tracking-luxe text-accent uppercase">
+          <p className="flex items-center justify-between gap-4 border-b border-accent/25 bg-accent/[0.08] px-6 py-3 font-body text-micro font-medium text-accent">
             <span>{SALE.name} savings applied</span>
             <span className="tabular-nums">−{formatMoney(savings)}</span>
           </p>
@@ -103,7 +103,7 @@ export function CartDrawer() {
         {hydrated && lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-6 px-8 text-center">
             <p className="font-display text-3xl leading-tight">Your bag is empty.</p>
-            <p className="max-w-[30ch] font-body text-sm font-light text-background/65">
+            <p className="max-w-[30ch] font-body text-sm font-normal text-background/70">
               {sixEs?.onSale
                 ? `For ${SALE.name}, 6ES™ Extrait de Parfum is ${formatPrice(sixEs.price)}.`
                 : "Start with the signature, or browse the house."}
@@ -112,14 +112,14 @@ export function CartDrawer() {
               <Link
                 href="/6es"
                 onClick={closeCart}
-                className="flex min-h-12 items-center justify-center bg-accent px-6 font-body text-micro font-semibold tracking-luxe text-foreground uppercase transition-colors hover:bg-gold-deep"
+                className="flex min-h-12 items-center justify-center bg-accent px-6 font-body text-micro font-semibold text-foreground transition-colors hover:bg-gold-deep"
               >
                 {sixEs?.onSale ? `Shop 6ES — ${formatPrice(sixEs.price)}` : "Shop 6ES"}
               </Link>
               <Link
                 href="/shop"
                 onClick={closeCart}
-                className="flex min-h-12 items-center justify-center border border-white/20 px-6 font-body text-micro font-medium tracking-luxe text-background/85 uppercase transition-colors hover:border-accent hover:text-accent"
+                className="flex min-h-12 items-center justify-center border border-white/20 px-6 font-body text-micro font-medium text-background/85 transition-colors hover:border-accent hover:text-accent"
               >
                 Shop the house
               </Link>
@@ -147,11 +147,11 @@ export function CartDrawer() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-display text-lg leading-tight">{l.name}</p>
-                      <p className="mt-0.5 font-body text-micro tracking-luxe text-background/60 uppercase">{l.variant}</p>
+                      <p className="mt-0.5 font-body text-micro text-background/70">{l.variant}</p>
                     </div>
                     <div className="shrink-0 text-right tabular-nums">
                       {l.saving > 0 && l.pricing?.was !== undefined && (
-                        <s className="block font-body text-micro text-background/60 decoration-background/60">
+                        <s className="block font-body text-micro text-background/70 decoration-background/60">
                           <span className="sr-only">Regular price </span>
                           {formatMoney(l.pricing.was * l.qty)}
                         </s>
@@ -185,7 +185,7 @@ export function CartDrawer() {
                     <button
                       type="button"
                       onClick={() => remove(l.id)}
-                      className="min-h-10 px-1 font-body text-micro tracking-luxe text-background/60 uppercase transition-colors hover:text-accent"
+                      className="min-h-10 px-1 font-body text-micro text-background/70 transition-colors hover:text-accent"
                     >
                       Remove<span className="sr-only"> {l.name}, {l.variant}</span>
                     </button>
@@ -213,7 +213,7 @@ export function CartDrawer() {
               onClick={checkout}
               disabled={busy}
               aria-busy={busy}
-              className="mt-4 flex min-h-14 w-full items-center justify-center gap-3 bg-accent px-6 font-body text-micro font-semibold tracking-luxe text-foreground uppercase transition-colors hover:bg-gold-deep disabled:cursor-progress disabled:opacity-70"
+              className="mt-4 flex min-h-14 w-full items-center justify-center gap-3 bg-accent px-6 font-body text-micro font-semibold text-foreground transition-colors hover:bg-gold-deep disabled:cursor-progress disabled:opacity-70"
             >
               <Lock aria-hidden="true" size={14} strokeWidth={1.75} />
               {busy ? "Opening secure checkout…" : `Checkout — ${formatMoney(subtotal)}`}
@@ -223,7 +223,7 @@ export function CartDrawer() {
                 {error}
               </p>
             )}
-            <div className="mt-3 flex items-center justify-between gap-4 font-body text-micro text-background/60">
+            <div className="mt-3 flex items-center justify-between gap-4 font-body text-micro text-background/70">
               <span>Secure payment by Stripe · CAD</span>
               <Link href="/cart" onClick={closeCart} className="underline-offset-4 transition-colors hover:text-accent hover:underline">
                 View full bag
